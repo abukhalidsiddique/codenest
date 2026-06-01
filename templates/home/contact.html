@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}codenest | Contact{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/contact.css' %}">
+{% endblock %}
+
+{% block main %}
+{% include 'elements/course/heading.html' with page_title='Contact' %}
+
+<section class="info-page">
+    <div class="info-section info-grid">
+        <article class="card">
+            <h2>Send Us a Message</h2>
+            <p>Need help with courses, enrollment, or your account? Write to us and our support team will get back soon.</p>
+
+            <form class="contact-form" action="#" method="post">
+                <input class="field" type="text" name="name" placeholder="Your Name" required>
+                <input class="field" type="email" name="email" placeholder="Your Email" required>
+                <input class="field" type="text" name="subject" placeholder="Subject" required>
+                <textarea class="field" name="message" placeholder="Your Message" required></textarea>
+                <button class="submit" type="submit">Send Message</button>
+            </form>
+        </article>
+
+        <aside class="card">
+            <h3>Contact Information</h3>
+            <ul class="contact-list">
+                <li>
+                    <strong>Office Address</strong>
+                    <span>California, USA</span>
+                </li>
+                <li>
+                    <strong>Email Address</strong>
+                    <span>example@yourmail.com</span>
+                </li>
+                <li>
+                    <strong>Phone Number</strong>
+                    <span>+88 457 845 695</span>
+                </li>
+                <li>
+                    <strong>Working Hours</strong>
+                    <span>Mon - Fri, 9:00 AM - 6:00 PM</span>
+                </li>
+            </ul>
+
+            <iframe
+                class="map-frame"
+                title="Office location map"
+                src="https://maps.google.com/maps?q=california%20usa&t=&z=11&ie=UTF8&iwloc=&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </aside>
+    </div>
+</section>
+{% endblock %}

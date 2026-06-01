@@ -1,0 +1,18 @@
+<aside class="cart-drawer" aria-label="Shopping cart" data-cart-drawer>
+    <div class="cart-drawer__overlay" data-cart-close></div>
+    <section class="cart-drawer__panel" aria-live="polite">
+        <header class="cart-drawer__header">
+            <h2>Cart</h2>
+            <button type="button" class="cart-drawer__close" aria-label="Close cart" data-cart-close>×</button>
+        </header>
+
+        <div class="cart-drawer__body" data-cart-items>
+            <p class="cart-drawer__empty">Your cart is empty.</p>
+        </div>
+
+        <footer class="cart-drawer__footer">
+            <p class="cart-drawer__total">Total: <strong data-cart-total>TK 0.00</strong></p>
+            <a class="button button--solid cart-drawer__checkout" href="{% url 'checkout' %}">Order Process</a>
+        </footer>
+    </section>
+</aside>

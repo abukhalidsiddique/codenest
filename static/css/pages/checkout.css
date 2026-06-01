@@ -1,0 +1,336 @@
+@import url('../elements/course/heading.css');
+
+.checkout-page {
+    padding: 2.4rem 0 4rem;
+}
+
+.checkout-page__inner {
+    width: min(900px, calc(100% - 2rem));
+    margin: 0 auto;
+}
+
+.checkout-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 1.5rem;
+}
+
+/* Card Base */
+.checkout-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 16px rgba(14, 32, 78, 0.08);
+}
+
+.checkout-card h2 {
+    margin: 0 0 1.2rem;
+    color: #1a2f69;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+/* Order Summary */
+.checkout-card--summary {
+    height: fit-content;
+}
+
+.checkout-list {
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.checkout-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(28, 42, 74, 0.08);
+    color: #5c6b8c;
+}
+
+.checkout-total {
+    padding: 0.8rem 0;
+    border-top: 2px solid #2ec677;
+    color: #1a2f69;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+/* Payment Form */
+.payment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.payment-methods {
+    margin-bottom: 0.5rem;
+}
+
+.payment-method__label {
+    display: block;
+    font-weight: 600;
+    color: #1a2f69;
+    margin-bottom: 0.6rem;
+}
+
+.payment-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.8rem;
+}
+
+.payment-option {
+    cursor: pointer;
+}
+
+.payment-option input[type="radio"] {
+    display: none;
+}
+
+.payment-option__box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 0.5rem;
+    border: 2px solid rgba(28, 42, 74, 0.15);
+    border-radius: 12px;
+    background: #fff;
+    transition: all 0.2s ease;
+}
+
+.payment-option input[type="radio"]:checked + .payment-option__box {
+    border-color: #2ec677;
+    background: rgba(40, 199, 111, 0.08);
+}
+
+.payment-option__icon {
+    font-size: 1.8rem;
+    margin-bottom: 0.3rem;
+}
+
+.payment-option__name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1a2f69;
+}
+
+/* Fieldset */
+.payment-fieldset {
+    border: 1px solid rgba(28, 42, 74, 0.12);
+    border-radius: 12px;
+    padding: 1.2rem;
+    margin: 0;
+}
+
+.payment-fieldset legend {
+    font-weight: 600;
+    color: #1a2f69;
+    padding: 0 0.5rem;
+    font-size: 1rem;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1a2f69;
+    margin-bottom: 0.4rem;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid rgba(28, 42, 74, 0.2);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    background: #f8fafd;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #2ec677;
+    box-shadow: 0 0 0 3px rgba(40, 199, 111, 0.15);
+    background: #fff;
+}
+
+textarea.form-control {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* Payment Details Panel */
+.payment-details {
+    margin-top: 0.5rem;
+}
+
+.payment-detail-panel {
+    background: rgba(40, 199, 111, 0.06);
+    border-radius: 12px;
+    padding: 1.2rem;
+    border: 1px solid rgba(40, 199, 111, 0.2);
+}
+
+.payment-detail-panel h4 {
+    margin: 0 0 0.6rem;
+    color: #1a2f69;
+    font-size: 1.1rem;
+}
+
+.payment-detail-panel p {
+    margin: 0 0 0.8rem;
+    color: #5c6b8c;
+}
+
+.payment-account {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px dashed rgba(28, 42, 74, 0.15);
+}
+
+.payment-account:last-of-type {
+    border-bottom: none;
+    margin-bottom: 0.8rem;
+}
+
+.account-label {
+    font-weight: 600;
+    color: #1a2f69;
+}
+
+.account-value {
+    font-family: monospace;
+    font-size: 1rem;
+    color: #2ec677;
+    font-weight: 700;
+}
+
+.payment-note {
+    font-size: 0.85rem;
+    font-style: italic;
+    color: #1a2f69;
+    margin: 0;
+}
+
+/* Submit Button */
+.payment-submit {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2ec677, #1fb863);
+    color: white;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.1s;
+}
+
+.payment-submit:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+}
+
+.payment-submit:active {
+    transform: translateY(0);
+}
+
+.payment-disclaimer {
+    font-size: 0.8rem;
+    color: #8899aa;
+    text-align: center;
+    margin: 0;
+}
+
+/* Success Page */
+.checkout-card--center {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.checkout-card--success .success-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #2ec677;
+    color: #fff;
+    font-size: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+}
+
+.order-details {
+    background: rgba(28, 42, 74, 0.04);
+    border-radius: 12px;
+    padding: 1.2rem;
+    margin: 1.5rem 0;
+    text-align: left;
+}
+
+.order-details h3 {
+    margin: 0 0 0.8rem;
+    color: #1a2f69;
+    font-size: 1.1rem;
+}
+
+.order-details p {
+    margin: 0.4rem 0;
+    color: #5c6b8c;
+    font-size: 0.95rem;
+}
+
+.success-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 1.5rem 0;
+}
+
+.success-note {
+    font-size: 0.85rem;
+    color: #8899aa;
+    margin: 0;
+}
+
+/* Center utility */
+.checkout-card--center {
+    text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .checkout-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .payment-options {
+        grid-template-columns: 1fr;
+        gap: 0.6rem;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}

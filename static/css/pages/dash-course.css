@@ -1,0 +1,67 @@
+@import url('../elements/course/heading.css');
+
+.dash-course {
+    padding: 2.2rem 0 4rem;
+}
+
+.dash-course__inner {
+    width: min(1120px, calc(100% - 2rem));
+    margin: 0 auto;
+    display: grid;
+    gap: 1rem;
+}
+
+.dash-course__head,
+.dash-module {
+    border: 1px solid rgba(28, 42, 74, 0.12);
+    border-radius: 16px;
+    background: #fff;
+    padding: 1rem;
+}
+
+.dash-course__head h2,
+.dash-module summary {
+    color: #1a2f69;
+    margin: 0;
+}
+
+.dash-course__head p {
+    color: #5c6b8c;
+}
+
+.dash-course__actions {
+    margin-top: 0.8rem;
+    display: flex;
+    gap: 0.55rem;
+    flex-wrap: wrap;
+}
+
+.dash-module summary {
+    cursor: pointer;
+    font-weight: 800;
+}
+
+.dash-module ul {
+    margin: 0.8rem 0 0;
+    padding-left: 1.2rem;
+    color: #5c6b8c;
+}
+
+.dash-module a {
+    color: #1a2f69;
+}
+
+.dash-module li.is-completed a {
+    color: #2ec677;
+    font-weight: 600;
+}
+
+.dash-module li:not(.is-completed) a {
+    color: #5c6b8c;
+    opacity: 0.8;
+}
+
+.dash-module li:not(.is-completed) a:hover {
+    opacity: 1;
+    text-decoration: none;
+}

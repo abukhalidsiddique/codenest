@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}codenest | Certificate{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/certificate.css' %}">
+{% endblock %}
+
+{% block main %}
+<main class="certificate-page">
+    <div class="certificate-wrapper">
+        <div class="certificate">
+            <!-- Logo -->
+            <div class="certificate__logo">
+                <h1>CodeNest</h1>
+            </div>
+            
+            <!-- Border decoration -->
+            <div class="certificate__border">
+                <!-- Title -->
+                <div class="certificate__title">
+                    <h2>Certificate of Completion</h2>
+                    <p class="certificate__subtitle">This certifies that</p>
+                </div>
+                
+                <!-- Student Name -->
+                <div class="certificate__student">
+                    <h3>{{ certificate.student.name }}</h3>
+                </div>
+                
+                <!-- Course Description -->
+                <div class="certificate__course-info">
+                    <p>has successfully completed the course</p>
+                    <h4>"{{ certificate.course.title }}"</h4>
+                </div>
+                
+                <!-- Stats -->
+                <div class="certificate__stats">
+                    <div class="certificate__stat">
+                        <span class="certificate__stat-label">Lessons Completed</span>
+                        <span class="certificate__stat-value">{{ certificate.completed_lessons }} / {{ certificate.total_lessons }}</span>
+                    </div>
+                    <div class="certificate__stat">
+                        <span class="certificate__stat-label">Completion Date</span>
+                        <span class="certificate__stat-value">{{ certificate.month }} {{ certificate.year }}</span>
+                    </div>
+                    <div class="certificate__stat">
+                        <span class="certificate__stat-label">Certificate ID</span>
+                        <span class="certificate__stat-value">{{ certificate.certificate_id }}</span>
+                    </div>
+                </div>
+                
+                <!-- Signatures -->
+                <div class="certificate__signatures">
+                    <div class="certificate__signature-block">
+                        <div class="certificate__signature-line"></div>
+                        <p class="certificate__signature-label">Authorized by</p>
+                        <p class="certificate__signature-name">{{ instructor.name }}</p>
+                        <p class="certificate__signature-role">Instructor</p>
+                    </div>
+                    
+                    <div class="certificate__signature-block">
+                        <div class="certificate__signature-line"></div>
+                        <p class="certificate__signature-label">Certified by</p>
+                        <p class="certificate__signature-name">CodeNest</p>
+                        <p class="certificate__signature-role">E-Learning Platform</p>
+                    </div>
+                </div>
+                
+                <!-- Issue Date -->
+                <div class="certificate__issue-date">
+                    <p>Issued on: {{ certificate.issued_at|date:"F j, Y" }}</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="certificate__actions">
+            <a href="{% url 'download_certificate' certificate.id %}" class="button button--solid button--large">
+                Download PDF
+            </a>
+            <a href="{% url 'student_dashboard' %}" class="button button--outline button--large">
+                Back to Dashboard
+            </a>
+        </div>
+    </div>
+</main>
+{% endblock %}

@@ -1,0 +1,70 @@
+<div class="dashboard-layout">
+    {# Overview Section #}
+    <section class="dashboard-section">
+        <header class="dashboard-section__header">
+            <h3 class="dashboard-section__title">Overview</h3>
+            <p class="dashboard-section__subtitle">Track your learning progress.</p>
+        </header>
+        <div class="dashboard-stats">
+            <article class="dashboard-stat">
+                <h3>Enrolled Courses</h3>
+                <strong>{{ enrolled_count }}</strong>
+            </article>
+            <article class="dashboard-stat">
+                <h3>Completed</h3>
+                <strong>{{ completed_count }}</strong>
+            </article>
+        </div>
+    </section>
+
+    {# Courses Section - Combined In Progress & Completed #}
+    {% if enrollments %}
+    <section class="dashboard-section dashboard-courses-section">
+        <header class="dashboard-section__header">
+            <h3 class="dashboard-section__title">My Courses</h3>
+            <p class="dashboard-section__subtitle">View your courses and download certificates.</p>
+        </header>
+        <div class="dashboard-section__body">
+            {% for enrollment in enrollments %}
+            <article class="dashboard-course {% if enrollment.is_completed %}dashboard-course--completed{% endif %}">
+                <div class="dashboard-course__main">
+                    <h3>{{ enrollment.course.title }}</h3>
+                    <p>Instructor: {{ enrollment.course.instructor.name }}</p>
+                    {% if enrollment.is_completed %}
+                        <p>Completed: {{ enrollment.completed_at|date:"M d, Y" }}</p>
+                    {% else %}
+                        <p>Progress: {{ enrollment.progress|floatformat:0 }}% ({{ enrollment.course.get_total_lessons }} lessons)</p>
+                    {% endif %}
+                </div>
+                <div class="dashboard-course__actions">
+                    <a href="{% url 'course_modules' enrollment.course.id %}" class="button button--small button--outline">View Course</a>
+                    {% if enrollment.is_completed %}
+                        {% with cert=enrollment.course.student_certificates.all|first %}
+                            {% if cert %}
+                            <a href="{% url 'download_certificate' cert.id %}" class="button button--small button--solid">Download Certificate</a>
+                            {% else %}
+                            <span class="button button--small button--outline" disabled>Certificate Pending</span>
+                            {% endif %}
+                        {% endwith %}
+                    {% endif %}
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+    {% else %}
+        <section class="dashboard-section dashboard-courses-section">
+            <header class="dashboard-section__header">
+                <h3 class="dashboard-section__title">My Courses</h3>
+                <p class="dashboard-section__subtitle">No courses enrolled yet.</p>
+            </header>
+            <div class="dashboard-section__body">
+                <article class="dashboard-course dashboard-course--empty">
+                    <h3>No enrolled courses</h3>
+                    <p>Add courses from course detail and complete order process.</p>
+                    <a href="{% url 'course_index' %}" class="button button--outline">Browse Courses</a>
+                </article>
+            </div>
+        </section>
+    {% endif %}
+</div>

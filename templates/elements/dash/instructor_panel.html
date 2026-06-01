@@ -1,0 +1,42 @@
+<div class="dashboard-layout">
+    <section class="dashboard-section">
+        <header class="dashboard-section__header">
+            <h3 class="dashboard-section__title">Overview</h3>
+            <p class="dashboard-section__subtitle">Quick summary of your teaching load.</p>
+        </header>
+        <div class="dashboard-stats">
+            <article class="dashboard-stat">
+                <h3>My Courses</h3>
+                <strong>{{ instructor_courses.count }}</strong>
+            </article>
+        </div>
+    </section>
+
+    <section class="dashboard-section dashboard-courses-section">
+        <header class="dashboard-section__header">
+            <h3 class="dashboard-section__title">Courses I Teach</h3>
+            <p class="dashboard-section__subtitle">Open a course to edit content or track students.</p>
+        </header>
+        <div class="dashboard-actions">
+            <a href="{% url 'add_course' %}" class="button button--solid button--small">+ Add Course</a>
+            <a href="{% url 'instructor_profile_edit' %}" class="button button--solid button--small">Edit Profile Details</a>
+        </div>
+        <div class="dashboard-section__body">
+            {% for course in instructor_courses %}
+            <article class="dashboard-course">
+                <h3>{{ course.title }}</h3>
+                <p>Students Enrolled: {{ course.enrollments.count }}</p>
+                <div class="course-actions">
+                    <a href="{% url 'course_modules' course.id %}" class="button button--small button--outline">View Course</a>
+                    <a href="{% url 'edit_course' course.id %}" class="button button--small">Edit Course</a>
+                    <a href="{% url 'view_students' course.id %}" class="button button--small button--outline">View Student Progress</a>
+                </div>
+            </article>
+            {% empty %}
+            <article class="dashboard-course dashboard-course--empty">
+                <p>You haven't been assigned any courses yet.</p>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+</div>

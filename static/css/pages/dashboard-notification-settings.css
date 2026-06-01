@@ -1,0 +1,48 @@
+@import url('./dashboard-common.css');
+
+.notif-settings__title {
+    margin: 0;
+    color: #1a2f69;
+}
+
+.notif-settings__subtitle {
+    margin: 0.4rem 0 0;
+    color: #5c6b8c;
+}
+
+.notif-settings__row {
+    padding: 0.9rem 0;
+    border-bottom: 1px solid rgba(28, 42, 74, 0.08);
+}
+
+.notif-settings__row:last-child {
+    border-bottom: 0;
+}
+
+.notif-settings__row h3 {
+    margin: 0 0 0.6rem;
+    color: #1a2f69;
+    font-size: 1rem;
+}
+
+.notif-settings__choices ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.notif-settings__choices li {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.notif-settings__actions {
+    margin-top: 1rem;
+    display: flex;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+}

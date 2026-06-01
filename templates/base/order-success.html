@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}codenest | Order Success{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/checkout.css' %}">
+{% endblock %}
+
+{% block main %}
+{% include 'elements/course/heading.html' with page_title='Order Complete' %}
+
+<section class="checkout-page">
+    <div class="checkout-page__inner">
+        <div class="checkout-card checkout-card--center checkout-card--success">
+            <div class="success-icon">✓</div>
+            <h2>Order Placed Successfully!</h2>
+            <p>Thank you for your purchase. Your order has been confirmed and you are now enrolled in your selected courses.</p>
+            
+            <div class="order-details">
+                <h3>Order Summary</h3>
+                <p><strong>Order ID:</strong> {{ order_id }}</p>
+                <p><strong>Payment Method:</strong> {{ payment_method }}</p>
+                <p><strong>Total Amount:</strong> {{ total }} Taka</p>
+                {% if transaction_id %}
+                <p><strong>Transaction ID:</strong> {{ transaction_id }}</p>
+                {% endif %}
+                <p><strong>Date:</strong> {{ date }}</p>
+            </div>
+
+            <div class="success-actions">
+                <a href="{% url 'student_dashboard' %}" class="button button--solid">Go to Dashboard</a>
+                <a href="{% url 'course_index' %}" class="button button--outline">Browse More Courses</a>
+            </div>
+
+            <p class="success-note">A confirmation email has been sent to your registered email address.</p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

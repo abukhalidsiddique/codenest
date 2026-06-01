@@ -1,0 +1,11 @@
+@import url('./dashboard-common.css');
+
+/* Page-specific styles for Grant Access */
+
+.auth-form {
+    max-width: 720px;
+}
+
+.auth-form .form-control {
+    height: 46px;
+}

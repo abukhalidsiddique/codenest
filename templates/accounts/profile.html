@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}codenest | Profile{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/profile.css' %}">
+{% endblock %}
+
+{% block main %}
+{% include 'elements/course/heading.html' with page_title='Profile' %}
+
+<section class="profile-page">
+    <div class="profile-page__inner">
+        <article class="profile-card">
+            <h2>Your Information</h2>
+            <p>Email: {{ user.email }}</p>
+            <p>Role: {{ user.get_role_display }}</p>
+            {% if user.profile_image %}
+                <img class="profile-card__image" src="{{ user.profile_image.url }}" alt="{{ user.name }}">
+            {% endif %}
+        </article>
+
+        <article class="profile-card">
+            <h2>Edit Profile</h2>
+            <form method="post" enctype="multipart/form-data" class="profile-form">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="profile-form__errors" role="alert" aria-live="polite">
+                        {% for error in form.non_field_errors %}
+                            <p>{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <label for="id_name">Full Name</label>
+                {{ form.name }}
+                {% if form.name.errors %}
+                    <p class="profile-form__field-error" role="alert">{{ form.name.errors|join:', ' }}</p>
+                {% endif %}
+
+                <label for="id_username">Username</label>
+                {{ form.username }}
+                {% if form.username.errors %}
+                    <p class="profile-form__field-error" role="alert">{{ form.username.errors|join:', ' }}</p>
+                {% endif %}
+
+                <label for="id_phone">Phone</label>
+                {{ form.phone }}
+                {% if form.phone.errors %}
+                    <p class="profile-form__field-error" role="alert">{{ form.phone.errors|join:', ' }}</p>
+                {% endif %}
+
+                <label for="id_profile_image">Profile Image</label>
+                {{ form.profile_image }}
+                {% if form.profile_image.errors %}
+                    <p class="profile-form__field-error" role="alert">{{ form.profile_image.errors|join:', ' }}</p>
+                {% endif %}
+
+                <button type="submit" class="button button--solid">Save Changes</button>
+            </form>
+        </article>
+    </div>
+</section>
+{% endblock %}

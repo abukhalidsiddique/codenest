@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}codenest | Grant Access{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/dashboard-grant-access.css' %}">
+{% endblock %}
+
+{% block main %}
+{% include 'elements/course/heading.html' with page_title="Grant Course Access" %}
+<section class="dashboard-page">
+    <div class="dashboard-page__inner" style="max-width: 800px; margin: 0 auto;">
+        <h2>Enroll Student Directly</h2>
+        {% if messages %}
+            {% for message in messages %}
+                {% if message.tags == 'success' %}
+                    <div class="auth-form__success" role="status">{{ message }}</div>
+                {% else %}
+                    <div class="auth-form__errors" role="alert">{{ message }}</div>
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+        <form method="post" class="auth-form" style="margin-bottom: 2rem;">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="auth-form__errors" role="alert" aria-live="polite">
+                    {% for error in form.non_field_errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div style="margin-bottom: 1rem;">
+                <label class="auth-form__label">Select User:</label>
+                {{ form.user }}
+                {% if form.user.errors %}
+                    <p class="auth-form__field-error" role="alert">{{ form.user.errors|join:', ' }}</p>
+                {% endif %}
+            </div>
+
+            <div style="margin-bottom: 1rem;">
+                <label class="auth-form__label">Select Course:</label>
+                {{ form.course }}
+                {% if form.course.errors %}
+                    <p class="auth-form__field-error" role="alert">{{ form.course.errors|join:', ' }}</p>
+                {% endif %}
+            </div>
+
+            <button type="submit" class="button button--solid">Grant Access</button>
+        </form>
+        <a href="{% url 'student_dashboard' %}" class="button button--outline">Back to Dashboard</a>
+    </div>
+</section>
+{% endblock %}

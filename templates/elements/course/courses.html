@@ -1,0 +1,56 @@
+{% load static %}
+
+<section class="home-courses" aria-label="Popular courses">
+    <div class="home-courses__inner">
+        <p class="home-courses__eyebrow">Popular Courses</p>
+        <h2>
+            Choose Our <span class="home-courses__accent">Top Courses</span>
+        </h2>
+
+        {% if courses %}
+        <div class="home-courses__grid">
+            {% for course in courses %}
+            <article class="course-card" data-course-card>
+                <div class="course-card__media">
+                    {% if course.image %}
+                    <img
+                        src="{{ course.image.url }}"
+                        alt="{{ course.title }}"
+                        class="course-card__image"
+                        data-course-image
+                    >
+                    {% else %}
+                    <img
+                        src="{% static 'images/media/c1.png' %}"
+                        alt="{{ course.title }}"
+                        class="course-card__image"
+                        data-course-image
+                    >
+                    {% endif %}
+                    <span class="course-card__price" data-course-price>TK {{ course.price }}</span>
+                </div>
+
+                <div class="course-card__body">
+                    <a class="course-card__category" href="{% url 'course_detail' course.id %}" data-course-category>
+                        {% if course.category %}{{ course.category.name }}{% else %}General{% endif %}
+                    </a>
+                    <h3 data-course-title>{{ course.title }}</h3>
+
+                    <div class="course-card__meta-row">
+                        <span data-course-lessons>{{ course.lessons }} Lessons</span>
+                        <span data-course-duration>{% if course.duration %}{{ course.duration }} months{% else %}Self paced{% endif %}</span>
+                        <span data-course-rating>{% if course.rating %}{{ course.rating }}{% else %}New{% endif %}</span>
+                    </div>
+
+                    <p class="course-card__seats" data-course-seats>By {{ course.instructor.name }}</p>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="home-courses__empty">
+            <p>No courses found right now.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>

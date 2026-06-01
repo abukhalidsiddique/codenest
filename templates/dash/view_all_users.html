@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}codenest | View All Users{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/dashboard-view-all-users.css' %}">
+{% endblock %}
+
+{% block main %}
+{% include 'elements/course/heading.html' with page_title="All Users" %}
+<section class="dashboard-page">
+    <div class="dashboard-page__inner" style="max-width: 1000px; margin: 0 auto;">
+        <div class="users-header">
+            <h2>Total Users: <strong>{{ total_users }}</strong></h2>
+            <div class="users-header__actions">
+                <a href="{% url 'add_user' %}" class="button button--solid">+ New User</a>
+                <a href="{% url 'student_dashboard' %}" class="button button--outline">Back to Dashboard</a>
+            </div>
+        </div>
+
+        <div class="search-box">
+            <input 
+                type="text" 
+                id="user-search" 
+                class="form-control" 
+                placeholder="Search by name, email, or username..."
+                autocomplete="off"
+            >
+            <div id="search-results" class="search-results"></div>
+        </div>
+
+        <div id="users-table-container" data-sorted-url="{% url 'get_sorted_users' %}" data-search-url="{% url 'search_users' %}">
+            <table class="table users-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th class="sortable" data-sort="name">
+                            Name <span class="sort-indicator"></span>
+                        </th>
+                        <th class="sortable" data-sort="email">
+                            Email <span class="sort-indicator"></span>
+                        </th>
+                        <th class="sortable" data-sort="role">
+                            Role <span class="sort-indicator"></span>
+                        </th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="users-tbody">
+                    {% for user in page_obj %}
+                    <tr>
+                        <td class="row-number">{{ forloop.counter|add:page_obj.start_index|add:"-1" }}</td>
+                        <td class="user-name">{{ user.name }}</td>
+                        <td class="user-email">{{ user.email }}</td>
+                        <td>
+                            <span class="role-badge role-badge--{{ user.role|lower }}">
+                                {{ user.role|title }}
+                            </span>
+                        </td>
+                        <td>
+                            {% if user.email_verified %}
+                                <span class="status-badge status-badge--verified">Verified</span>
+                            {% else %}
+                                <span class="status-badge status-badge--pending">Pending</span>
+                            {% endif %}
+                        </td>
+                        <td class="actions-cell">
+                            <a href="{% url 'edit_user' user.id %}" class="action-link" title="Edit user">Edit</a>
+                            <span class="action-separator">•</span>
+                            <a href="{% url 'manage_permissions' %}?user_id={{ user.id }}" class="action-link" title="Manage permissions">Permissions</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 20px;">No users found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination will be injected here by AJAX -->
+    </div>
+</section>
+{% endblock %}
+
+{% block js %}
+<script src="{% static 'js/pages/users-search.js' %}" defer></script>
+{% endblock %}

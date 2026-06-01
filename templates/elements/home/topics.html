@@ -1,0 +1,24 @@
+<section class="home-topics" aria-label="Popular topics to learn">
+    <div class="home-topics__inner">
+        <p class="home-topics__eyebrow">Start Learning</p>
+        <h2>
+            Popular <span class="home-topics__accent">Topics To Learn</span> From Today.
+        </h2>
+
+        <div class="home-topics__grid">
+            {% for cat in categories %}
+            <article class="topic-card">
+                <span class="topic-card__icon topic-card__icon--pink">
+                    {% if cat.image %}
+                        <img src="{{ cat.image.url }}" alt="{{ cat.name }}" />
+                    {% endif %}
+                </span>
+                <div>
+                    <h3>{{ cat.name }}</h3>
+                    <p>{{ cat.courses }} Courses</p>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>

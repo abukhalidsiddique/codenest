@@ -1,0 +1,79 @@
+@import url('../elements/course/heading.css');
+
+.profile-page {
+    padding: 2.4rem 0 4rem;
+}
+
+.profile-page__inner {
+    width: min(1120px, calc(100% - 2rem));
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.profile-card {
+    background: #fff;
+    border: 1px solid rgba(28, 42, 74, 0.12);
+    border-radius: 18px;
+    padding: 1.2rem;
+}
+
+.profile-card h2 {
+    margin: 0 0 1rem;
+    color: #1a2f69;
+}
+
+.profile-card p {
+    color: #5c6b8c;
+}
+
+.profile-card__image {
+    width: 110px;
+    height: 110px;
+    border-radius: 999px;
+    object-fit: cover;
+}
+
+.profile-form {
+    display: grid;
+    gap: 0.6rem;
+}
+
+.profile-form label {
+    color: #1a2f69;
+    font-weight: 700;
+}
+
+.profile-form input {
+    height: 48px;
+    border: 1px solid rgba(28, 42, 74, 0.16);
+    border-radius: 12px;
+    padding: 0 0.8rem;
+}
+
+.profile-form__errors {
+    border: 1px solid #ff4d4d;
+    background: #ffe6e6;
+    color: #cc0000;
+    border-radius: 8px;
+    padding: 0.75rem;
+    font-size: 0.92rem;
+}
+
+.profile-form__errors p {
+    margin: 0;
+}
+
+.profile-form__field-error {
+    margin: 0.2rem 0 0.4rem;
+    color: #b90000;
+    font-size: 0.86rem;
+    font-weight: 600;
+}
+
+@media (max-width: 860px) {
+    .profile-page__inner {
+        grid-template-columns: 1fr;
+    }
+}

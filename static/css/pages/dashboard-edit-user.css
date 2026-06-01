@@ -1,0 +1,79 @@
+@import url('./dashboard-common.css');
+
+/* Page-specific styles for Edit User page */
+
+.edit-user-header {
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: #fff;
+    border-radius: 10px;
+    border: 1px solid rgba(28, 42, 74, 0.12);
+}
+
+.edit-user-header h2 {
+    margin: 0 0 0.5rem;
+    color: #1a2f69;
+    font-size: 1.3rem;
+}
+
+.edit-user-email {
+    margin: 0;
+    color: #5c6b8c;
+    font-size: 0.95rem;
+}
+
+.edit-user-meta {
+    margin: 0.35rem 0 0;
+    color: #7a88a8;
+    font-size: 0.84rem;
+}
+
+.edit-user-help {
+    margin: 0.35rem 0 0;
+    color: #6f7f9f;
+    font-size: 0.82rem;
+}
+
+.auth-form {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid rgba(28, 42, 74, 0.12);
+}
+
+.form-check-input {
+    width: 20px;
+    height: 20px;
+    margin-right: 0.5rem;
+    cursor: pointer;
+}
+
+.danger-zone {
+    border: 1px solid rgba(204, 0, 0, 0.2);
+    background: #fff6f6;
+    border-radius: 12px;
+    padding: 1rem;
+}
+
+.danger-zone h3 {
+    margin: 0 0 0.45rem;
+    color: #a10000;
+    font-size: 1.05rem;
+}
+
+.danger-zone p {
+    margin: 0 0 0.9rem;
+    color: #7a3b3b;
+    font-size: 0.92rem;
+}
+
+.button.button--danger {
+    background: #cc0000;
+    border-color: #cc0000;
+    color: #fff;
+}
+
+.button.button--danger:hover {
+    background: #a80000;
+    border-color: #a80000;
+}

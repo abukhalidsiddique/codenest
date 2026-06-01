@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}codenest | Add Course{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/dashboard-edit-course.css' %}">
+{% endblock %}
+
+{% block main %}
+{% include 'elements/course/heading.html' with page_title='Add Course' %}
+<section class="dashboard-page">
+    <div class="dashboard-page__inner dashboard-edit-page">
+        <header class="edit-page-head">
+            <div>
+                <h2>Create New Course</h2>
+                <p>Add the main course information first. You can add modules and lessons after creating it.</p>
+            </div>
+        </header>
+
+        <form method="post" enctype="multipart/form-data" class="auth-form dashboard-surface">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="auth-form__errors" role="alert" aria-live="polite">
+                    {% for error in form.non_field_errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+                <div class="form-field-row">
+                    <label class="auth-form__label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {% if field.name == 'additional_instructors' %}
+                        <div class="instructor-picker" data-instructor-picker>
+                            {{ field }}
+                            <div class="instructor-picker__selected" data-selected-list>
+                                <span class="instructor-picker__empty">No additional instructor selected.</span>
+                            </div>
+                            <div class="instructor-picker__list" data-choice-list></div>
+                        </div>
+                    {% else %}
+                        {{ field }}
+                    {% endif %}
+                    {% if field.help_text %}
+                        <p class="auth-form__help-text">{{ field.help_text }}</p>
+                    {% endif %}
+                    {% if field.errors %}
+                        <p class="auth-form__field-error" role="alert">{{ field.errors|join:', ' }}</p>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <div class="edit-page-actions">
+                <button type="submit" class="button button--solid">Create Course</button>
+                <a href="{% url 'student_dashboard' %}" class="button button--outline">Cancel</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}
+
+{% block js %}
+<script src="{% static 'js/pages/add-course.js' %}" defer></script>
+{% endblock %}

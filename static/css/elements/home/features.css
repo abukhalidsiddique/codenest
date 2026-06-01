@@ -1,0 +1,111 @@
+.home-features {
+    background: #f7f7fb;
+    padding: 0;
+}
+
+.home-features__grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    background: rgba(255, 255, 255, 0.9);
+    border-top: 1px solid rgba(28, 42, 74, 0.06);
+    border-bottom: 1px solid rgba(28, 42, 74, 0.06);
+}
+
+.home-feature-card {
+    min-height: 380px;
+    padding: 5rem 3.2rem 4.5rem;
+    border-right: 1px solid rgba(28, 42, 74, 0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.home-feature-card:last-child {
+    border-right: 0;
+}
+
+.home-feature-card h2 {
+    margin: 0;
+    color: #19316e;
+    font-size: clamp(1.3rem, 1.8vw, 1.85rem);
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.home-feature-card p {
+    margin: 1.5rem 0 0;
+    color: rgba(83, 97, 122, 0.88);
+    font-size: 0.95rem;
+    line-height: 1.75;
+    max-width: 28ch;
+}
+
+.home-feature-card__link {
+    margin-top: 2.4rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: #19316e;
+    font-weight: 800;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+}
+
+.home-feature-card__icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(190, 239, 223, 0.92);
+    color: #19316e;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+@media (max-width: 1100px) {
+    .home-feature-card {
+        min-height: 320px;
+        padding: 3.5rem 2rem;
+    }
+}
+
+@media (max-width: 820px) {
+    .home-features__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-feature-card {
+        min-height: auto;
+        padding: 2.6rem 1.5rem;
+        border-right: 0;
+        border-bottom: 1px solid rgba(28, 42, 74, 0.08);
+    }
+
+    .home-feature-card:last-child {
+        border-bottom: 0;
+    }
+}
+
+@media (max-width: 540px) {
+    .home-feature-card h2 {
+        font-size: 1.2rem;
+    }
+
+    .home-feature-card p {
+        max-width: 100%;
+        font-size: 0.9rem;
+    }
+
+    .home-feature-card__link {
+        font-size: 0.9rem;
+    }
+
+    .home-feature-card__icon {
+        width: 54px;
+        height: 54px;
+    }
+}

@@ -1,0 +1,110 @@
+.auth-card {
+    max-width: 560px;
+    margin: 0 auto;
+}
+
+.auth-form {
+    margin-top: 1.4rem;
+    display: grid;
+    gap: 0.65rem;
+}
+
+.auth-form__errors {
+    border: 2px solid #ff4d4d;
+    background: #ffe6e6;
+    color: #cc0000;
+    border-radius: 8px;
+    padding: 1rem;
+    font-size: 0.95rem;
+    font-weight: bold;
+    box-shadow: 0 4px 6px rgba(255, 0, 0, 0.1);
+}
+
+.auth-form__errors p {
+    margin: 0;
+}
+
+.auth-form__label {
+    color: #1a2f69;
+    font-weight: 700;
+    font-size: 0.92rem;
+}
+
+.auth-form__password-wrap {
+    position: relative;
+}
+
+.auth-form__password-wrap .form-control,
+.auth-form__password-wrap input {
+    padding-right: 5rem;
+}
+
+.auth-form__password-toggle {
+    position: absolute;
+    right: 0.6rem;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #1a2f69;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0.2rem 0.45rem;
+}
+
+.auth-form__password-toggle:focus-visible {
+    outline: 2px solid #2ec677;
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+.auth-form__field-error {
+    margin: 0.2rem 0 0.5rem;
+    color: #e60000;
+    font-size: 0.9rem;
+    font-weight: 700;
+    background: #ffe6e6;
+    padding: 0.5rem 0.8rem;
+    border-radius: 6px;
+    border-left: 4px solid #e60000;
+    display: inline-block;
+    width: 100%;
+}
+
+.auth-form .form-control,
+.auth-form input {
+    width: 100%;
+    height: 52px;
+    border: 1px solid rgba(28, 42, 74, 0.2);
+    border-radius: 12px;
+    padding: 0 0.95rem;
+    font: inherit;
+}
+
+.auth-form__submit {
+    margin-top: 0.5rem;
+}
+
+.auth-card__meta {
+    margin-top: 1rem;
+    font-size: 0.95rem;
+}
+
+.auth-card__meta a {
+    color: #2ec677;
+    font-weight: 800;
+}
+
+.auth-card--center {
+    text-align: center;
+}
+
+.auth-form__success {
+    border: 1px solid rgba(46, 198, 119, 0.3);
+    background: #e6fff3;
+    color: #0a7a3d;
+    border-radius: 8px;
+    padding: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}

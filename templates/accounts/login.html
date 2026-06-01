@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}codenest | Login{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/auth.css' %}">
+{% endblock %}
+
+{% block main %}
+<section class="auth-shell">
+    <div class="auth-card">
+        <h1>Login</h1>
+        <p>Welcome back. Access your learning dashboard.</p>
+
+        <form method="post" class="auth-form" action="{% url 'login' %}">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="auth-form__errors" role="alert" aria-live="polite">
+                    {% for error in form.non_field_errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <label class="auth-form__label" for="role">Login as</label>
+            {{form.role}}
+            {% if form.role.errors %}
+                <p class="auth-form__field-error" role="alert">{{ form.role.errors|join:', ' }}</p>
+            {% endif %}
+
+            <label class="auth-form__label" for="id_email">Email Address</label>
+            {{ form.email }}
+            {% if form.email.errors %}
+                <p class="auth-form__field-error" role="alert">{{ form.email.errors|join:', ' }}</p>
+            {% endif %}
+
+            <label class="auth-form__label" for="id_password">Password</label>
+            <div class="auth-form__password-wrap">
+                {{ form.password }}
+                <button
+                    class="auth-form__password-toggle"
+                    type="button"
+                    data-password-toggle
+                    data-password-target="id_password"
+                    aria-label="Show password"
+                    aria-pressed="false"
+                >Show</button>
+            </div>
+            {% if form.password.errors %}
+                <p class="auth-form__field-error" role="alert">{{ form.password.errors|join:', ' }}</p>
+            {% endif %}
+
+            <button class="button button--solid auth-form__submit" type="submit">Login</button>
+        </form>
+
+        <p class="auth-card__meta">No account? <a href="{% url 'register' %}">Create one</a></p>
+        <p class="auth-card__meta"><a href="{% url 'password_reset' %}">Forgot password?</a></p>
+    </div>
+</section>
+{% endblock %}
+
+{% block js %}
+<script src="{% static 'js/pages/auth.js' %}" defer></script>
+{% endblock %}

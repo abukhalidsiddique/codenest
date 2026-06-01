@@ -1,0 +1,533 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load lesson_extras %}
+
+{% block title %}codenest | Lesson{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/dash-lesson.css' %}">
+{% endblock %}
+
+{% block main %}
+{% include 'elements/course/heading.html' with page_title='Lesson' %}
+
+<section class="dash-lesson">
+    <div class="dash-lesson__inner">
+        <article class="dash-lesson__content">
+            <div class="dash-lesson__header">
+                <h2>{{ lesson.title }}</h2>
+                <div class="dash-lesson__meta">
+                    <p>Module: {{ module.title }}</p>
+                    <p>Type: {{ lesson.get_content_type_display }}</p>
+                    {% if lesson.duration %}
+                    <p>Duration: {{ lesson.duration }} min</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Completion Status Banner -->
+            {% if not lesson_progress.is_completed %}
+            <div class="lesson-status">
+                <div class="status-badge status-badge--pending">
+                    In Progress (Auto-completing...)
+                </div>
+            </div>
+            {% else %}
+            <div class="lesson-status">
+                <div class="status-badge status-badge--completed">
+                    <span class="status-icon">✓</span> Completed
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Video Player Section -->
+            {% if lesson.content_type == 'video' %}
+            <div class="dash-lesson__video-container">
+                {% if lesson.video_file %}
+                    <video controls width="100%" class="dash-lesson__video" style="background: #000;">
+                        <source src="{{ lesson.video_file.url }}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                {% else %}
+                    <p class="dash-lesson__no-video">No video available for this lesson.</p>
+                {% endif %}
+            </div>
+            
+            {% elif lesson.content_type == 'youtube' %}
+            <div class="dash-lesson__youtube-container" style="position: relative; width: 100%; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px;">
+                {% if lesson.content_url %}
+                    {{ lesson.content_url|safe }}
+                {% else %}
+                    <p class="dash-lesson__no-video">No YouTube video available for this lesson.</p>
+                {% endif %}
+            </div>
+            
+            {% elif lesson.content_type == 'pdf' %}
+            <div class="dash-lesson__pdf-container" style="margin: 20px 0;">
+                {% if lesson.content_url %}
+                    <iframe src="{{ lesson.content_url }}" width="100%" height="600" style="border: 1px solid #ddd; border-radius: 8px;"></iframe>
+                {% else %}
+                    <p class="dash-lesson__no-video">No PDF available for this lesson.</p>
+                {% endif %}
+            </div>
+            
+            {% elif lesson.content_type == 'text' %}
+            <div class="dash-lesson__text-container" style="background: #f5f5f5; padding: 30px; border-radius: 8px; line-height: 1.8; font-size: 16px; color: #333; white-space: pre-wrap; word-wrap: break-word;">
+                {% if lesson.content_text %}
+                    {{ lesson.content_text|safe }}
+                {% else %}
+                    <p>No text content available for this lesson.</p>
+                {% endif %}
+            </div>
+            {% endif %}
+
+            <!-- Lesson Description Below Content -->
+            {% if lesson.description %}
+            <div class="dash-lesson__description" style="margin-top: 30px; padding-top: 30px; border-top: 1px solid #eee;">
+                <h3>Lesson Description</h3>
+                <div class="dash-lesson__text" style="line-height: 1.8; color: #555;">{{ lesson.description|safe }}</div>
+            </div>
+            {% endif %}
+
+            {% if lesson_quiz %}
+            <div class="lesson-quiz-section" style="margin-top: 30px; padding: 25px; border: 1px solid #ddd; border-radius: 8px; background: #fafafa;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <div>
+                        <h3>{{ lesson_quiz.title }}</h3>
+                        <p style="margin: 0; color: #555;">Type: {{ lesson_quiz.get_quiz_type_display }} | Questions: {{ lesson_quiz.questions.count }}</p>
+                    </div>
+                    {% if latest_quiz_attempt %}
+                    <div style="text-align: right; color: #333;">
+                        <p style="margin: 0;">Attempt #{{ latest_quiz_attempt.attempt_number }} - {{ latest_quiz_attempt.submitted_at|date:'M d, Y H:i' }}</p>
+                        {% if latest_quiz_attempt.score is not None %}
+                        <p style="margin: 0;">Score: {{ latest_quiz_attempt.score }}%</p>
+                        <p style="margin: 0; font-weight: bold; color: {% if latest_quiz_attempt.marks == 100 %}#1b5e20{% elif latest_quiz_attempt.marks == 90 %}#f57c00{% else %}#c62828{% endif %};">Marks: {{ latest_quiz_attempt.marks }}%</p>
+                        {% else %}
+                        <p style="margin: 0;">Short answer quiz submitted.</p>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Show attempt history -->
+                {% if latest_quiz_attempt %}
+                <div style="margin-bottom: 20px; padding: 15px; background: white; border-radius: 5px; border-left: 4px solid {% if latest_quiz_attempt.is_passed %}#1b5e20{% else %}#c62828{% endif %};">
+                    <p style="margin: 0; font-weight: bold;">Attempt #{{ latest_quiz_attempt.attempt_number }} - {% if latest_quiz_attempt.is_passed %}<span style="color: #1b5e20;">✓ PASSED</span>{% else %}<span style="color: #c62828;">✗ FAILED</span>{% endif %}</p>
+                    <p style="margin: 5px 0 0 0; color: #555;">
+                        Correct Answers: <strong>{{ latest_quiz_attempt.answers|dictsort:"is_correct"|length|add:"-1" }} / {{ latest_quiz_attempt.total_questions }}</strong>
+                    </p>
+                    <a href="{% url 'quiz_results' latest_quiz_attempt.id %}" class="button button--outline" style="margin-top: 10px; display: inline-block;">View Details</a>
+                </div>
+                {% endif %}
+
+                {% if latest_quiz_attempt and latest_quiz_attempt.is_passed %}
+                <div class="status-badge status-badge--completed" style="margin-bottom: 20px;">Quiz completed successfully.</div>
+                {% endif %}
+
+                {% if not latest_quiz_attempt or not latest_quiz_attempt.is_passed %}
+                <form method="post" class="quiz-form">
+                    {% csrf_token %}
+                    {% for field in quiz_form %}
+                    <div class="form-group" style="margin-bottom: 18px;">
+                        <label class="form-label" for="id_{{ field.name }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                        <div class="error-message" style="color: #b71c1c; margin-top: 6px;">{{ field.errors|striptags }}</div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                    <button type="submit" class="button button--solid">Submit Quiz</button>
+                </form>
+                {% endif %}
+            </div>
+            {% endif %}
+
+            <!-- Navigation with Module and Course Completion -->
+            <div class="dash-lesson__nav">
+                {% if previous_lesson %}
+                    <a class="button button--outline" href="{% url 'lesson_view' course.id module.id previous_lesson.id %}">← Previous</a>
+                {% endif %}
+                
+                <div style="margin-left: auto; display: flex; gap: 10px;">
+                    {% if lesson_quiz and not lesson_progress.is_completed and not latest_quiz_attempt.is_passed %}
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <span style="color: #c62828; font-weight: bold;">⚠ Complete the quiz to proceed</span>
+                        </div>
+                    {% elif next_lesson and lesson_progress.is_completed %}
+                        <a class="button button--solid" href="{% url 'lesson_view' course.id module.id next_lesson.id %}">Next Lesson →</a>
+                    {% elif next_lesson and not lesson_progress.is_completed %}
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <span style="color: #c62828; font-weight: bold;">⚠ Complete this lesson to proceed</span>
+                        </div>
+                    {% elif next_module and next_module_first_lesson and lesson_progress.is_completed %}
+                        <a class="button button--solid" href="{% url 'lesson_view' course.id next_module.id next_module_first_lesson.id %}">Next Module →</a>
+                    {% elif next_module and next_module_first_lesson and not lesson_progress.is_completed %}
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <span style="color: #c62828; font-weight: bold;">⚠ Complete this module to proceed</span>
+                        </div>
+                    {% elif is_last_lesson and lesson_progress.is_completed %}
+                        <a class="button button--success" href="{% url 'course_completion' course.id %}">Complete Course ✓</a>
+                    {% elif is_last_lesson and not lesson_progress.is_completed %}
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <span style="color: #c62828; font-weight: bold;">⚠ Complete this lesson to finish course</span>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Comments Section -->
+            <div class="lesson-comments-section">
+                <h3>Discussions</h3>
+                
+                {% if user.is_authenticated %}
+                <!-- Comment Form -->
+                <div class="comment-form-container">
+                    <h4>Add Comment</h4>
+                    <form id="comment-form" class="comment-form">
+                        {% csrf_token %}
+                        <textarea 
+                            id="comment-content" 
+                            class="form-control comment-textarea" 
+                            rows="3" 
+                            placeholder="Share your thoughts, ask a question, or provide feedback..."
+                            required
+                        ></textarea>
+                        <button type="submit" class="button button--solid" style="margin-top: 10px;">Post Comment</button>
+                    </form>
+                    <div id="comment-error" class="error-message" style="display: none;"></div>
+                </div>
+                {% endif %}
+
+                <!-- Comments List -->
+                <div id="comments-container" class="comments-list">
+                    <div class="loading">Loading comments...</div>
+                </div>
+            </div>
+        </article>
+
+        <aside class="dash-lesson__sidebar">
+            <h3>Lessons in this module</h3>
+            <ul>
+                {% for lesson_item in lessons_in_module %}
+                <li class="{% if lesson_item.id == lesson.id %}is-active{% endif %}">
+                    <a href="{% url 'lesson_view' course.id module.id lesson_item.id %}">
+                        {% if lesson_item|is_completed:user.id %}
+                            ✓ 
+                        {% endif %}
+                        {{ lesson_item.title }}
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+        </aside>
+    </div>
+</section>
+
+<script>
+    // Lesson Comments AJAX functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        const lessonId = '{{ lesson.id }}';
+        const canReply = {% if user.is_authenticated %}true{% else %}false{% endif %};
+        const commentsUrl = "{% url 'get_lesson_comments' lesson.id %}";
+        const mentionUsersUrl = "{% url 'lesson_mention_users' lesson.id %}";
+        const addCommentUrl = "{% url 'add_lesson_comment' lesson.id %}";
+        const replyUrlTemplate = "{% url 'reply_to_comment' '00000000-0000-0000-0000-000000000000' %}";
+        const markCompleteUrl = "{% url 'mark_lesson_complete' course.id module.id lesson.id %}";
+        const hasQuiz = {% if lesson_quiz %}true{% else %}false{% endif %};
+        const commentForm = document.getElementById('comment-form');
+        const commentsContainer = document.getElementById('comments-container');
+        const commentError = document.getElementById('comment-error');
+        let activeMentionBox = null;
+        
+        // Auto-mark lesson as complete when there is no quiz attached
+        if (markCompleteUrl && canReply && !hasQuiz) {
+            fetch(markCompleteUrl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]')?.value || ''
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log('Lesson auto-marked as complete:', data);
+                // Update status badge if lesson wasn't already complete
+                const statusBadge = document.querySelector('.status-badge--pending');
+                if (statusBadge) {
+                    statusBadge.classList.remove('status-badge--pending');
+                    statusBadge.classList.add('status-badge--completed');
+                    statusBadge.innerHTML = '<span class="status-icon">✓</span> Completed';
+                }
+            })
+            .catch(error => console.error('Error marking lesson complete:', error));
+        }
+        
+        // Load comments on page load
+        loadComments();
+        
+        // Handle comment form submission
+        if (commentForm) {
+            const commentTextarea = document.getElementById('comment-content');
+            attachMentionAutocomplete(commentTextarea);
+            commentForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const content = document.getElementById('comment-content').value;
+                
+                if (!content.trim()) {
+                    showError('Please enter a comment');
+                    return;
+                }
+                
+                const formData = new FormData();
+                formData.append('content', content);
+                formData.append('csrfmiddlewaretoken', document.querySelector('[name=csrfmiddlewaretoken]').value);
+                
+                fetch(addCommentUrl, {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    console.log('Comment response:', data);
+                    if (data.success) {
+                        document.getElementById('comment-content').value = '';
+                        commentError.style.display = 'none';
+                        loadComments();
+                    } else {
+                        showError(data.error || 'Failed to post comment');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error posting comment:', error);
+                    showError('Error posting comment: ' + error.message);
+                });
+            });
+        }
+        
+        function loadComments() {
+            fetch(commentsUrl)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    console.log('Comments response:', data);
+                    
+                    // Handle the response - data should be an array or have comments property
+                    let comments = [];
+                    if (Array.isArray(data)) {
+                        comments = data;
+                    } else if (data.comments) {
+                        comments = data.comments;
+                    } else if (data.success && data.comments) {
+                        comments = data.comments;
+                    }
+                    
+                    let html = '';
+                    if (comments.length === 0) {
+                        html = '<p>No comments yet. Be the first to comment!</p>';
+                    } else {
+                        comments.forEach(comment => {
+                            html += `
+                                <div class="comment" data-comment-id="${comment.id}">
+                                    <div class="comment-header">
+                                        <strong>${escapeHtml(comment.author || comment.student_name || 'Anonymous')}</strong>
+                                        <span class="comment-date">${comment.created_at || 'Just now'}</span>
+                                    </div>
+                                    <div class="comment-content">
+                                        ${escapeHtml(comment.content)}
+                                    </div>
+                                    ${canReply ? `
+                                        <div class="comment-actions">
+                                            <button class="comment-reply-btn" onclick="toggleReplyForm('${comment.id}')">Reply</button>
+                                        </div>
+                                        <form id="reply-form-${comment.id}" class="reply-form" style="display: none;">
+                                            <textarea class="reply-textarea" placeholder="Write a reply..."></textarea>
+                                            <button type="button" onclick="submitReply(event, '${comment.id}')" class="button button--small">Submit</button>
+                                        </form>
+                                    ` : ''}
+                                    ${comment.replies && comment.replies.length > 0 ? `
+                                        <div class="replies">
+                                            ${comment.replies.map(reply => `
+                                                <div class="reply">
+                                                    <div class="reply-header">
+                                                        <strong>${escapeHtml(reply.author || reply.author_name || 'Anonymous')}</strong>
+                                                        <span class="reply-date">${reply.created_at || 'Just now'}</span>
+                                                    </div>
+                                                    <div class="reply-content">
+                                                        ${escapeHtml(reply.content)}
+                                                    </div>
+                                                </div>
+                                            `).join('')}
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            `;
+                        });
+                    }
+                    commentsContainer.innerHTML = html;
+                    commentsContainer.querySelectorAll('.reply-textarea').forEach(attachMentionAutocomplete);
+                })
+                .catch(error => {
+                    console.error('Error loading comments:', error);
+                    commentsContainer.innerHTML = `<p style="color: #d32f2f;">Error loading comments: ${error.message}</p>`;
+                });
+        }
+        
+        function toggleReplyForm(commentId) {
+            const form = document.getElementById(`reply-form-${commentId}`);
+            if (form) {
+                form.style.display = form.style.display === 'none' ? 'block' : 'none';
+            }
+        }
+        
+        function submitReply(event, commentId) {
+            event.preventDefault();
+            const textarea = event.target.querySelector('.reply-textarea');
+            const content = textarea.value;
+            
+            if (!content.trim()) {
+                alert('Please enter a reply');
+                return;
+            }
+            
+            const formData = new FormData();
+            formData.append('content', content);
+            formData.append('csrfmiddlewaretoken', document.querySelector('[name=csrfmiddlewaretoken]').value);
+            
+            fetch(replyUrlTemplate.replace('00000000-0000-0000-0000-000000000000', commentId), {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                return response.json();
+            })
+            .then(data => {
+                console.log('Reply response:', data);
+                if (data.success) {
+                    loadComments();
+                    document.getElementById(`reply-form-${commentId}`).style.display = 'none';
+                } else {
+                    alert(data.error || 'Failed to post reply');
+                }
+            })
+            .catch(error => {
+                console.error('Error posting reply:', error);
+                alert('Error posting reply: ' + error.message);
+            });
+        }
+        
+        function showError(message) {
+            commentError.textContent = message;
+            commentError.style.display = 'block';
+        }
+        
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function attachMentionAutocomplete(textarea) {
+            if (!textarea || textarea.dataset.mentionReady === '1') return;
+            textarea.dataset.mentionReady = '1';
+            textarea.setAttribute('autocomplete', 'off');
+
+            const wrapper = document.createElement('div');
+            wrapper.className = 'mention-box';
+            textarea.parentNode.insertBefore(wrapper, textarea);
+            wrapper.appendChild(textarea);
+
+            const dropdown = document.createElement('div');
+            dropdown.className = 'mention-dropdown';
+            dropdown.style.display = 'none';
+            wrapper.appendChild(dropdown);
+
+            let lastCandidates = [];
+            let selectedIndex = 0;
+
+            textarea.addEventListener('input', function() {
+                const text = textarea.value;
+                const lastAtIndex = text.lastIndexOf('@');
+                
+                if (lastAtIndex === -1) {
+                    dropdown.style.display = 'none';
+                    return;
+                }
+
+                const afterAt = text.substring(lastAtIndex + 1);
+                
+                if (afterAt.length > 0 && !afterAt.match(/^[a-zA-Z0-9_]+$/)) {
+                    dropdown.style.display = 'none';
+                    return;
+                }
+
+                if (afterAt.length < 1) {
+                    dropdown.style.display = 'none';
+                    return;
+                }
+
+                fetch(mentionUsersUrl + '?search=' + encodeURIComponent(afterAt))
+                    .then(response => response.json())
+                    .then(data => {
+                        lastCandidates = data.users || [];
+                        selectedIndex = 0;
+                        updateDropdown();
+                    });
+            });
+
+            function updateDropdown() {
+                if (lastCandidates.length === 0) {
+                    dropdown.style.display = 'none';
+                    return;
+                }
+
+                dropdown.innerHTML = lastCandidates.map((user, index) => 
+                    `<div class="mention-item ${index === selectedIndex ? 'selected' : ''}" onclick="selectMention(this, '${user.name}')">${escapeHtml(user.name)}</div>`
+                ).join('');
+                dropdown.style.display = 'block';
+            }
+
+            window.selectMention = function(element, name) {
+                const text = textarea.value;
+                const lastAtIndex = text.lastIndexOf('@');
+                const beforeAt = text.substring(0, lastAtIndex);
+                const newText = beforeAt + '@' + name + ' ';
+                textarea.value = newText;
+                dropdown.style.display = 'none';
+                textarea.focus();
+            };
+
+            textarea.addEventListener('keydown', function(e) {
+                if (dropdown.style.display !== 'none') {
+                    if (e.key === 'ArrowDown') {
+                        e.preventDefault();
+                        selectedIndex = (selectedIndex + 1) % lastCandidates.length;
+                        updateDropdown();
+                    } else if (e.key === 'ArrowUp') {
+                        e.preventDefault();
+                        selectedIndex = (selectedIndex - 1 + lastCandidates.length) % lastCandidates.length;
+                        updateDropdown();
+                    } else if (e.key === 'Enter') {
+                        e.preventDefault();
+                        selectMention(null, lastCandidates[selectedIndex].name);
+                    }
+                }
+            });
+        }
+    });
+</script>
+
+<script src="{% static 'js/lesson_complete.js' %}" defer></script>
+
+{% endblock %}

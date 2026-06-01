@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}codenest | Edit Module{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/dashboard-edit-module.css' %}">
+{% endblock %}
+
+{% block main %}
+{% include 'elements/course/heading.html' with page_title='Edit Module' %}
+<section class="dashboard-page">
+    <div class="dashboard-page__inner dashboard-edit-page">
+        <header class="edit-page-head">
+            <div>
+                <h2>{% if is_create %}Add Module{% else %}Edit Module{% endif %}: {{ module.title|default:'New Module' }}</h2>
+                <p>Keep module title and order clear for better lesson flow.</p>
+            </div>
+            <div class="edit-page-head__actions">
+                <a href="{% url 'edit_course' course.id %}" class="button button--outline button--small">Back to Course</a>
+            </div>
+        </header>
+
+        <form method="post" class="auth-form dashboard-surface">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="form-field-row">
+                    <label class="auth-form__label">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <p class="auth-form__field-error" role="alert">{{ field.errors|join:', ' }}</p>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <div class="edit-page-actions">
+                <button type="submit" class="button button--solid">{% if is_create %}Create Module{% else %}Save Module{% endif %}</button>
+                <a href="{% url 'edit_course' course.id %}" class="button button--outline">Cancel</a>
+                {% if not is_create %}
+                <form method="post" action="{% url 'delete_module' course.id module.id %}" style="display:inline; margin-left: 0.75rem;" onsubmit="return confirm('Delete this module and all its lessons?');">
+                    {% csrf_token %}
+                    <button type="submit" class="button button--danger button--small">Delete Module</button>
+                </form>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

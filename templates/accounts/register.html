@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}codenest | Sign Up{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/auth.css' %}">
+{% endblock %}
+
+{% block main %}
+<section class="auth-shell">
+    <div class="auth-card">
+        <h1>Sign Up</h1>
+        <p>Create your account. Verification email will be sent.</p>
+
+        <form method="post" class="auth-form" action="{% url 'register' %}">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="auth-form__errors" role="alert" aria-live="polite">
+                    {% for error in form.non_field_errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <label class="auth-form__label" for="id_email">Email Address</label>
+            {{ form.email }}
+            {% if form.email.errors %}
+                <p class="auth-form__field-error" role="alert">{{ form.email.errors|join:', ' }}</p>
+            {% endif %}
+
+            <label class="auth-form__label" for="id_name">Full Name</label>
+            {{ form.name }}
+            {% if form.name.errors %}
+                <p class="auth-form__field-error" role="alert">{{ form.name.errors|join:', ' }}</p>
+            {% endif %}
+
+            <label class="auth-form__label" for="id_username">Username</label>
+            {{ form.username }}
+            {% if form.username.errors %}
+                <p class="auth-form__field-error" role="alert">{{ form.username.errors|join:', ' }}</p>
+            {% endif %}
+
+            <label class="auth-form__label" for="id_role">Sign Up As</label>
+            {{ form.role }}
+            {% if form.role.errors %}
+                <p class="auth-form__field-error" role="alert">{{ form.role.errors|join:', ' }}</p>
+            {% endif %}
+
+            <label class="auth-form__label" for="id_password1">Password</label>
+            <div class="auth-form__password-wrap">
+                {{ form.password1 }}
+                <button
+                    class="auth-form__password-toggle"
+                    type="button"
+                    data-password-toggle
+                    data-password-target="id_password1"
+                    aria-label="Show password"
+                    aria-pressed="false"
+                >Show</button>
+            </div>
+            {% if form.password1.errors %}
+                <p class="auth-form__field-error" role="alert">{{ form.password1.errors|join:', ' }}</p>
+            {% endif %}
+
+            <label class="auth-form__label" for="id_password2">Confirm Password</label>
+            <div class="auth-form__password-wrap">
+                {{ form.password2 }}
+                <button
+                    class="auth-form__password-toggle"
+                    type="button"
+                    data-password-toggle
+                    data-password-target="id_password2"
+                    aria-label="Show password"
+                    aria-pressed="false"
+                >Show</button>
+            </div>
+            {% if form.password2.errors %}
+                <p class="auth-form__field-error" role="alert">{{ form.password2.errors|join:', ' }}</p>
+            {% endif %}
+
+            <button class="button button--solid auth-form__submit" type="submit">Create Account</button>
+        </form>
+
+        <p class="auth-card__meta">Already have an account? <a href="{% url 'login' %}">Login</a></p>
+    </div>
+</section>
+{% endblock %}
+
+{% block js %}
+<script src="{% static 'js/pages/auth.js' %}" defer></script>
+{% endblock %}

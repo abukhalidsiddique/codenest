@@ -1,0 +1,144 @@
+<!-- Notification Sidebar -->
+<aside id="notification-sidebar" class="notification-sidebar" aria-hidden="true">
+    <div class="notification-sidebar__panel">
+        <div class="notification-sidebar__header">
+            <div>
+                <h3>Notifications</h3>
+                <p>Your latest course updates and notices</p>
+            </div>
+            <button id="notification-close-btn" class="notification-sidebar__close" type="button" onclick="closeNotificationSidebar()">&times;</button>
+        </div>
+
+        <div class="notification-sidebar__content">
+            <div id="notification-list" class="notification-list">
+                <div class="notification-list__empty">Loading notifications...</div>
+            </div>
+        </div>
+    </div>
+</aside>
+
+<script>
+    let notificationsCache = [];
+    const notificationsUrl = "{% url 'get_student_notifications' %}";
+    const notificationReadUrlTemplate = "{% url 'mark_notification_read' '00000000-0000-0000-0000-000000000000' %}";
+    const notificationSidebar = document.getElementById('notification-sidebar');
+    const notificationList = document.getElementById('notification-list');
+    const notificationToggle = document.querySelector('[data-notification-toggle]');
+    const notificationCount = document.querySelector('[data-notification-count]');
+
+    document.addEventListener('DOMContentLoaded', function() {
+        loadNotifications();
+        notificationToggle?.addEventListener('click', openNotificationSidebar);
+    });
+
+    function openNotificationSidebar() {
+        notificationSidebar?.classList.add('is-open');
+        notificationSidebar?.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeNotificationSidebar() {
+        notificationSidebar?.classList.remove('is-open');
+        notificationSidebar?.setAttribute('aria-hidden', 'true');
+    }
+
+    function loadNotifications() {
+        fetch(notificationsUrl)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                return response.json();
+            })
+            .then(data => {
+                notificationsCache = data.notifications || [];
+                const unreadCount = notificationsCache.filter(item => !item.is_read).length;
+                if (notificationCount) {
+                    notificationCount.textContent = unreadCount;
+                    notificationCount.style.display = unreadCount > 0 ? 'inline-flex' : 'none';
+                }
+                renderNotifications(notificationsCache);
+            })
+            .catch(error => {
+                console.error('Error loading notifications:', error);
+                if (notificationList) {
+                    notificationList.innerHTML = '<div class="notification-list__empty">Failed to load notifications.</div>';
+                }
+            });
+    }
+
+    function renderNotifications(notifications) {
+        if (!notificationList) {
+            return;
+        }
+
+        if (!notifications.length) {
+            notificationList.innerHTML = '<div class="notification-list__empty">No notifications yet.</div>';
+            return;
+        }
+
+        notificationList.innerHTML = notifications.map(notification => `
+            <article class="notification-item ${notification.is_read ? '' : 'is-unread'}" data-notification-id="${notification.id}">
+                <div class="notification-item__head">
+                    <h4>${escapeHtml(notification.title)}</h4>
+                    <span class="notification-item__time">${escapeHtml(notification.created_at)}</span>
+                </div>
+                <p class="notification-item__message">${escapeHtml(stripTargetToken(notification.message))}</p>
+                <div class="notification-item__actions">
+                    ${notification.is_read ? '<span class="notification-item__status">Read</span>' : '<span class="notification-item__status notification-item__status--unread">Unread</span>'}
+                    <button type="button" class="notification-item__mark" onclick="openNotification('${notification.id}')">Open</button>
+                </div>
+            </article>
+        `).join('');
+    }
+
+    function stripTargetToken(message) {
+        return (message || '').replace(/\[\[target:.*?\]\]/g, '').trim();
+    }
+
+    function openNotification(notificationId) {
+        const notification = notificationsCache.find(item => item.id === notificationId);
+        if (!notification) return;
+
+        markNotificationRead(notificationId, true).then(() => {
+            if (notification.target_url) {
+                window.location.href = notification.target_url;
+            }
+        });
+    }
+
+    function markNotificationRead(notificationId, silentRefresh = false) {
+        return fetch(notificationReadUrlTemplate.replace('00000000-0000-0000-0000-000000000000', notificationId), {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': getCsrfToken(),
+                'Content-Type': 'application/json'
+            }
+        }).then(response => {
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}`);
+            }
+            const notification = notificationsCache.find(item => item.id === notificationId);
+            if (notification) {
+                notification.is_read = true;
+            }
+            if (!silentRefresh) {
+                loadNotifications();
+            }
+        }).catch(error => console.error('Error marking notification as read:', error));
+    }
+
+    function getCsrfToken() {
+        const match = document.cookie.match(/(?:^|; )csrftoken=([^;]+)/);
+        return match ? decodeURIComponent(match[1]) : '';
+    }
+
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    window.closeNotificationSidebar = closeNotificationSidebar;
+    window.markNotificationRead = markNotificationRead;
+    window.openNotification = openNotification;
+</script>

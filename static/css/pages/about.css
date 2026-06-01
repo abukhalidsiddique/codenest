@@ -1,0 +1,221 @@
+@import url('./info-base.css');
+@import url('../elements/home/about-features.css');
+@import url('../elements/home/achievement.css');
+@import url('../elements/home/instructors.css');
+
+.about-page {
+    display: grid;
+    gap: 1.1rem;
+    padding-bottom: 2.6rem;
+}
+
+
+.about-page .card {
+    border-radius: 16px;
+    border-color: rgba(26, 47, 105, 0.1);
+    box-shadow: 0 12px 28px rgba(12, 28, 62, 0.06);
+}
+
+.about-sequence {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 1.1rem;
+}
+
+.about-story__eyebrow,
+.about-roadmap__eyebrow {
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #2ec677;
+    font-size: 0.82rem;
+    font-weight: 800;
+}
+
+.about-story h2 {
+    margin-top: 0.55rem;
+}
+
+.about-story p + p {
+    margin-top: 0.7rem;
+}
+
+.about-story__stats {
+    margin-top: 1.1rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
+}
+
+.about-kpi {
+    border-radius: 12px;
+    text-align: center;
+    padding: 0.95rem 0.65rem;
+    background: linear-gradient(135deg, #1b2f6d 0%, #20397f 100%);
+    color: #ffffff;
+}
+
+.about-kpi strong {
+    display: block;
+    font-size: clamp(1.15rem, 2vw, 1.6rem);
+}
+
+.about-kpi span {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.8rem;
+    opacity: 0.95;
+}
+
+.about-principles__list {
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.6rem;
+}
+
+.about-principles__list li {
+    position: relative;
+    border-radius: 10px;
+    padding: 0.72rem 0.8rem 0.72rem 2rem;
+    background: #f2f8ff;
+    color: #1c2a4a;
+    font-weight: 600;
+}
+
+.about-principles__list li::before {
+    content: '';
+    position: absolute;
+    left: 0.85rem;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    transform: translateY(-50%);
+    background: #2ec677;
+}
+
+.about-flow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.1rem;
+}
+
+.about-flow__steps {
+    margin: 0.95rem 0 0;
+    padding-left: 1.15rem;
+    display: grid;
+    gap: 0.62rem;
+    color: #1c2a4a;
+}
+
+.about-flow__steps li {
+    line-height: 1.6;
+}
+
+.about-flow__steps strong {
+    color: #19306c;
+}
+
+.about-roadmap {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+}
+
+.about-roadmap h3,
+.about-cta h3 {
+    margin: 0.55rem 0 0;
+    color: #19306c;
+}
+
+.about-roadmap__list {
+    margin: 1rem 0 0;
+    padding-left: 1.2rem;
+    color: #1c2a4a;
+    display: grid;
+    gap: 0.65rem;
+}
+
+.about-roadmap__list li {
+    line-height: 1.6;
+}
+
+.about-roadmap__list strong {
+    color: #19306c;
+}
+
+.about-cta {
+    text-align: center;
+    background: linear-gradient(180deg, #fdfefe 0%, #f3fbf8 100%);
+}
+
+.about-cta__actions {
+    margin-top: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+}
+
+/* Keep reused home sections visually aligned with the about page theme */
+.home-about-features,
+.home-achievement,
+.home-instructors {
+    background: #f7f9fd;
+}
+
+.home-about-features {
+    padding-top: 0.4rem;
+}
+
+.home-instructors {
+    padding-bottom: 5rem;
+}
+
+.home-about-features__inner,
+.home-achievement__inner,
+.home-instructors__inner {
+    width: min(1180px, calc(100% - 2rem));
+}
+
+.home-about-feature-card,
+.home-achievement__card,
+.instructor-card {
+    border-color: rgba(26, 47, 105, 0.1);
+    box-shadow: 0 10px 24px rgba(12, 28, 62, 0.06);
+}
+
+.home-achievement__trust {
+    margin-top: 4.2rem;
+    background: rgba(193, 228, 218, 0.48);
+}
+
+@media (max-width: 980px) {
+    .about-sequence,
+    .about-flow {
+        grid-template-columns: 1fr;
+    }
+
+    .about-story__stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .home-about-features__inner,
+    .home-achievement__inner,
+    .home-instructors__inner {
+        width: min(1180px, calc(100% - 1.2rem));
+    }
+}
+
+@media (max-width: 620px) {
+    .about-story__stats {
+        grid-template-columns: 1fr;
+    }
+
+    .about-flow__card,
+    .about-roadmap,
+    .about-cta {
+        padding: 1rem;
+    }
+}

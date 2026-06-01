@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}codenest | Home{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/home.css' %}">
+{% endblock %}
+
+{% block main %}
+<section class="hero hero--home">
+    <div class="hero__layout">
+        <div class="hero__content">
+            <h1>
+                Better <span class="hero__title-accent">Learning</span><br>
+                <span class="hero__title-accent">Future</span> Starts<br>
+                With codenest
+            </h1>
+            <p>
+                It is a long established fact that reader will be distracted
+                readable content of a page when.
+            </p>
+            <a class="hero__explore" href="{% url 'course_index' %}">Explore Courses <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="hero__visual" aria-label="Hero image area">
+            <div class="hero__image-field">
+                <img src="{% static 'images/home-image.png' %}" alt="Hero image" class="hero__image">
+            </div>
+
+            <div class="hero__stat hero__stat--top">
+                <i aria-hidden="true">◔</i>
+                <div>
+                    <strong>{{courses}}+</strong>
+                    <span>Online Course</span>
+                </div>
+            </div>
+
+            <div class="hero__stat hero__stat--bottom">
+                <i aria-hidden="true">◉</i>
+                <div>
+                    <strong>{{students}}+</strong>
+                    <span>Active Student</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% include 'elements/home/features.html' %}
+{% include 'elements/home/skills.html' %}
+{% include 'elements/home/achievement.html' %}
+{% include 'elements/course/courses.html' with courses=featured_courses %}
+{% include 'elements/home/platform.html' %}
+{% include 'elements/home/topics.html' with categories=categories %}
+{% include 'elements/home/newsletter.html' %}
+
+{% block js %}
+<script src="{% static 'js/pages/home.js' %}" defer></script>
+{% endblock %}
+
+{% endblock %}

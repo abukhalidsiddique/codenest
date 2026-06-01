@@ -1,0 +1,53 @@
+{% load static %}
+
+<section class="home-instructors" aria-label="Our expert instructors">
+    <div class="home-instructors__inner">
+        <p class="instructors__eyebrow">Team Member</p>
+        <h2 class="instructors__title">
+            Our Expert <span>Instructors</span>
+        </h2>
+
+        <div class="instructors-grid">
+            {% for instructor in instructors %}
+            <article class="instructor-card" onclick="window.location.href='{% url 'instructor_detail' instructor.id %}'" style="cursor: pointer;">
+                <div class="instructor-card__media">
+                    
+                    {% if instructor.profile_image %}
+                    <img src="{{ instructor.profile_image.url }}" alt="{{ instructor.name }}" class="instructor-card__image">
+                    {% else %}
+                    <img src="{% static 'images/media/c1.png' %}" alt="{{ instructor.name }}" class="instructor-card__image">
+                    {% endif %}
+                    <div class="instructor-card__social" aria-label="{{ instructor.name }} social links">
+                        <a href="#" aria-label="Facebook">f</a>
+                        <a href="#" aria-label="Twitter">t</a>
+                        <a href="#" aria-label="LinkedIn">in</a>
+                        <a href="#" aria-label="Instagram">ig</a>
+                    </div>
+                </div>
+                <div class="instructor-card__body">
+                    <h3>{{ instructor.name }}</h3>
+                    <p>{{ instructor.get_role_display }}</p>
+                    <div class="instructor-card__meta">
+                        <span>{{ instructor.courses.count }} Course</span>
+                        <span>{{ instructor.student_count }} Student{{ instructor.student_count|pluralize }}</span>
+                    </div>
+                </div>
+            </article>
+            {% empty %}
+            <article class="instructor-card">
+                <div class="instructor-card__media">
+                    <img src="{% static 'images/media/c1.png' %}" alt="No instructors" class="instructor-card__image">
+                </div>
+                <div class="instructor-card__body">
+                    <h3>Coming Soon</h3>
+                    <p>Instructor</p>
+                    <div class="instructor-card__meta">
+                        <span>0 Course</span>
+                        <span>0 Student</span>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>

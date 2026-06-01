@@ -1,0 +1,377 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Certificate - {{ course.title }}{% endblock %}
+
+{% block extra_css %}
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    .certificate-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+    }
+
+    .certificate-controls {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        padding: 12px 30px;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .btn-print {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+
+    .btn-print:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-back {
+        background: #f0f0f0;
+        color: #333;
+    }
+
+    .btn-back:hover {
+        background: #e0e0e0;
+    }
+
+    @media print {
+        body {
+            background: white;
+            padding: 0;
+        }
+
+        .certificate-controls {
+            display: none;
+        }
+
+        .certificate-wrapper {
+            box-shadow: none !important;
+            page-break-after: avoid;
+        }
+    }
+
+    .certificate-wrapper {
+        width: 100%;
+        max-width: 1200px;
+        aspect-ratio: 16 / 11;
+        background: white;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        border-radius: 2px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .certificate {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 60px 80px;
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%);
+        position: relative;
+        border: 3px solid #667eea;
+        font-family: 'Georgia', serif;
+    }
+
+    .certificate::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(circle, rgba(102, 126, 234, 0.05) 0%, transparent 70%);
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    .certificate::after {
+        content: '';
+        position: absolute;
+        bottom: -40%;
+        left: -40%;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(circle, rgba(118, 75, 162, 0.05) 0%, transparent 70%);
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    .certificate-header {
+        text-align: center;
+        margin-bottom: 30px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .certificate-logo {
+        font-size: 24px;
+        font-weight: 700;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        letter-spacing: 2px;
+        margin-bottom: 20px;
+    }
+
+    .certificate-title {
+        font-size: 48px;
+        font-weight: 700;
+        color: #333;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+    }
+
+    .certificate-subtitle {
+        font-size: 16px;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .certificate-body {
+        text-align: center;
+        position: relative;
+        z-index: 1;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .certificate-body p {
+        font-size: 18px;
+        color: #555;
+        margin: 8px 0;
+        line-height: 1.6;
+    }
+
+    .recipient-name {
+        font-size: 42px;
+        font-weight: 700;
+        color: #667eea;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin: 20px 0;
+        border-bottom: 3px solid #667eea;
+        padding-bottom: 10px;
+    }
+
+    .course-title {
+        font-size: 32px;
+        font-weight: 600;
+        color: #764ba2;
+        margin: 15px 0;
+        font-style: italic;
+    }
+
+    .completion-text {
+        font-size: 16px;
+        color: #666;
+        margin-top: 20px;
+    }
+
+    .completion-date {
+        font-size: 16px;
+        color: #555;
+        margin-top: 5px;
+    }
+
+    .certificate-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-top: 40px;
+        position: relative;
+        z-index: 1;
+        border-top: 2px solid #ddd;
+        padding-top: 30px;
+    }
+
+    .signature-block {
+        text-align: center;
+        flex: 1;
+    }
+
+    .signature-line {
+        width: 150px;
+        height: 2px;
+        background: #333;
+        margin-bottom: 8px;
+    }
+
+    .signature-text {
+        font-size: 12px;
+        color: #666;
+        font-family: 'Arial', sans-serif;
+    }
+
+    .certificate-seal {
+        text-align: center;
+        flex: 1;
+    }
+
+    .seal-circle {
+        width: 100px;
+        height: 100px;
+        border: 3px solid #667eea;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 8px;
+        font-size: 40px;
+        background: rgba(102, 126, 234, 0.08);
+    }
+
+    .seal-text {
+        font-size: 11px;
+        color: #667eea;
+        font-weight: 600;
+        letter-spacing: 1px;
+    }
+
+    .certificate-info {
+        text-align: center;
+        flex: 1;
+    }
+
+    .info-text {
+        font-size: 12px;
+        color: #666;
+        font-family: 'Arial', sans-serif;
+    }
+
+    @media (max-width: 1024px) {
+        .certificate {
+            padding: 40px 60px;
+        }
+
+        .certificate-title {
+            font-size: 36px;
+        }
+
+        .recipient-name {
+            font-size: 32px;
+        }
+
+        .course-title {
+            font-size: 24px;
+        }
+    }
+
+    @media print {
+        .certificate-wrapper {
+            width: 100%;
+            height: auto;
+            aspect-ratio: auto;
+            max-width: none;
+            margin: 0;
+            box-shadow: none;
+        }
+
+        @page {
+            size: A4 landscape;
+            margin: 0;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block main %}
+<div class="certificate-container">
+    <div class="certificate-controls">
+        <a href="{% url 'download_certificate' course.id %}" target="_blank" class="btn btn-print">
+            <span>📄</span> View / Download PDF
+        </a>
+        <a href="{% url 'course_modules' course.id %}" class="btn btn-back">← Back to Course</a>
+    </div>
+
+    <div class="certificate-wrapper">
+        <div class="certificate">
+            <!-- Header -->
+            <div class="certificate-header">
+                <div class="certificate-logo">CODENEST</div>
+                <h1 class="certificate-title">Certificate</h1>
+                <p class="certificate-subtitle">of Completion</p>
+            </div>
+
+            <!-- Body -->
+            <div class="certificate-body">
+                <p>This is to certify that</p>
+                
+                <div class="recipient-name">{{ user.name }}</div>
+                
+                <p>has successfully completed the course:</p>
+                
+                <div class="course-title">{{ course.title }}</div>
+                
+                <p class="completion-text">
+                    with dedication, perseverance, and outstanding effort.
+                </p>
+                <p class="completion-date">
+                    <strong>Completed on:</strong> {{ completion_date }}
+                </p>
+            </div>
+
+            <!-- Footer -->
+            <div class="certificate-footer">
+                <div class="signature-block">
+                    <div class="signature-line"></div>
+                    <p class="signature-text">Director</p>
+                    <p class="signature-text">CodeNest Academy</p>
+                </div>
+
+                <div class="certificate-seal">
+                    <div class="seal-circle">★</div>
+                    <p class="seal-text">OFFICIAL<br>CERTIFICATE</p>
+                </div>
+
+                <div class="certificate-info">
+                    <p class="info-text">
+                        <strong>ID:</strong> {{ user.id|truncatechars:8 }}-{{ course.id|truncatechars:8 }}<br>
+                        <strong>Issued by:</strong> CodeNest Platform<br>
+                        <strong>Valid From:</strong> {{ completion_date }}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Optional: Add any additional functionality if needed
+</script>
+{% endblock %}

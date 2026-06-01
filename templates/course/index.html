@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/course.css' %}">
+{% endblock %}
+
+{% block title %}codenest | Courses{% endblock %}
+
+{% block main %}
+{% include 'elements/course/heading.html' with page_title='Courses' %}
+
+<section class="course-filter" aria-label="Course filters">
+    <div class="course-filter__inner">
+        <form method="get" class="course-filter__form">
+            <select name="category" class="course-filter__select">
+                <option value="">All Categories</option>
+                {% for category in categories %}
+                    <option value="{{ category.id }}" {% if category.id|stringformat:'s' == selected_category %}selected{% endif %}>
+                        {{ category.name }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <input
+                type="search"
+                name="search"
+                class="course-filter__search"
+                value="{{ search|default:'' }}"
+                placeholder="Search courses"
+            >
+
+            <button class="button button--solid" type="submit">Apply</button>
+            {% if search or selected_category or selected_instructor %}
+                <a class="button button--outline" href="{% url 'course_index' %}">Reset</a>
+            {% endif %}
+        </form>
+    </div>
+</section>
+
+{% include 'elements/course/courses.html' with courses=courses %}
+{% endblock main %}

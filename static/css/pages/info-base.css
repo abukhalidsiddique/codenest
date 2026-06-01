@@ -1,0 +1,72 @@
+@import url('../elements/course/heading.css');
+
+.info-section {
+    width: min(1180px, calc(100% - 2rem));
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.info-page {
+    padding: 3.6rem 0 4.4rem;
+    background: #f7f9fd;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 1.4rem;
+}
+
+.card {
+    border-radius: 18px;
+    background: #ffffff;
+    border: 1px solid rgba(26, 47, 105, 0.08);
+    box-shadow: 0 12px 28px rgba(12, 28, 62, 0.07);
+    padding: 1.5rem;
+}
+
+.card h2,
+.card h3 {
+    margin: 0;
+    color: #19306c;
+}
+
+.card p {
+    margin: 0.95rem 0 0;
+    color: #5c6b8c;
+    line-height: 1.7;
+}
+
+.highlight-list {
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.7rem;
+}
+
+.highlight-list li {
+    padding: 0.78rem 0.9rem;
+    border-radius: 10px;
+    background: #f2f8ff;
+    color: #1c2a4a;
+    font-weight: 600;
+}
+
+@media (max-width: 980px) {
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 620px) {
+    .info-page {
+        padding: 2.4rem 0 3.1rem;
+    }
+
+    .card {
+        border-radius: 14px;
+        padding: 1rem;
+    }
+}

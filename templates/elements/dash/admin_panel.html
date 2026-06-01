@@ -1,0 +1,76 @@
+<div class="dashboard-layout">
+    <section class="dashboard-section">
+        <header class="dashboard-section__header">
+            <h3 class="dashboard-section__title">Overview</h3>
+            <p class="dashboard-section__subtitle">System-wide snapshot of courses and users.</p>
+        </header>
+        <div class="dashboard-stats">
+            <article class="dashboard-stat">
+                <h3>Total Courses</h3>
+                <strong>{{ all_courses.count }}</strong>
+            </article>
+            <article class="dashboard-stat">
+                <h3>Total Users</h3>
+                <strong>{{ total_users }}</strong>
+            </article>
+        </div>
+    </section>
+
+    <section class="dashboard-section dashboard-actions-section">
+        <header class="dashboard-section__header">
+            <h3 class="dashboard-section__title">Admin Controls</h3>
+            <p class="dashboard-section__subtitle">Manage users and permissions.</p>
+        </header>
+        <div class="dashboard-actions-grid">
+            <a href="{% url 'view_all_users' %}" class="action-card">
+                <span class="action-card__title">View All Users</span>
+                <span class="action-card__desc">Manage all registered users</span>
+            </a>
+            <a href="{% url 'approval_requests' %}" class="action-card">
+                <span class="action-card__title">Approval Requests</span>
+                <span class="action-card__desc">Review pending course approval requests</span>
+                {% if pending_approval_count %}
+                    <span class="action-card__badge">{{ pending_approval_count }} pending</span>
+                {% endif %}
+            </a>
+            <a href="{% url 'manage_permissions' %}" class="action-card">
+                <span class="action-card__title">Manage Permissions</span>
+                <span class="action-card__desc">Update user roles</span>
+            </a>
+            <a href="{% url 'notification_settings' %}" class="action-card">
+                <span class="action-card__title">Notification Settings</span>
+                <span class="action-card__desc">Configure which groups get each notification type</span>
+            </a>
+        </div>
+    </section>
+
+    <section class="dashboard-section dashboard-courses-section">
+        <header class="dashboard-section__header dashboard-section__header--with-action">
+            <div>
+                <h3 class="dashboard-section__title">Course Management</h3>
+                <p class="dashboard-section__subtitle">Edit courses and monitor enrollments.</p>
+            </div>
+            <a href="{% url 'add_course' %}" class="button button--solid button--small section-add-button">
+                <span aria-hidden="true">+</span>
+                <span>Add Course</span>
+            </a>
+        </header>
+        <div class="dashboard-section__body">
+            {% for course in all_courses %}
+            <article class="dashboard-course">
+                <h3>{{ course.title }}</h3>
+                <p>Instructor: {{ course.instructor.name }}</p>
+                <div class="course-actions">
+                    <a href="{% url 'course_modules' course.id %}" class="button button--small button--outline">View Course</a>
+                    <a href="{% url 'edit_course' course.id %}" class="button button--small">Edit Course</a>
+                    <a href="{% url 'view_students' course.id %}" class="button button--small button--outline">View Students</a>
+                </div>
+            </article>
+            {% empty %}
+            <article class="dashboard-course dashboard-course--empty">
+                <p>No courses available in the system.</p>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+</div>

@@ -1,0 +1,137 @@
+@import url('../elements/course/heading.css');
+
+.dashboard-page {
+    padding: 2.4rem 0 4rem;
+}
+
+.dashboard-page__inner {
+    width: min(1120px, calc(100% - 2rem));
+    margin: 0 auto;
+    display: grid;
+    gap: 1rem;
+}
+
+.dashboard-head,
+.dashboard-stat,
+.dashboard-course,
+.dashboard-section,
+.dashboard-surface {
+    border: 1px solid rgba(28, 42, 74, 0.12);
+    border-radius: 16px;
+    background: #fff;
+    padding: 1rem;
+}
+
+.dashboard-head h2,
+.dashboard-stat h3,
+.dashboard-course h3 {
+    margin: 0;
+    color: #1a2f69;
+}
+
+.dashboard-head p,
+.dashboard-course p {
+    color: #5c6b8c;
+}
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+.dashboard-stat strong {
+    display: block;
+    margin-top: 0.35rem;
+    color: #2ec677;
+    font-size: 2rem;
+}
+
+.dashboard-courses {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.dashboard-course--empty {
+    grid-column: 1 / -1;
+}
+
+.dashboard-actions {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.course-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.button.button--small {
+    padding: 0.35rem 0.6rem;
+    font-size: 0.85rem;
+    border-radius: 8px;
+}
+
+.dashboard-page .auth-form {
+    max-width: 560px;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+.table thead th {
+    padding: 12px;
+    border-bottom: 2px solid rgba(28, 42, 74, 0.08);
+    color: #1a2f69;
+    font-weight: 700;
+}
+
+.table tbody td {
+    padding: 12px;
+    border-bottom: 1px solid rgba(28, 42, 74, 0.04);
+    color: #5c6b8c;
+}
+
+.table tbody tr:hover td {
+    background: rgba(46, 198, 119, 0.03);
+}
+
+.dashboard-page select.form-control,
+.dashboard-page input.form-control,
+.dashboard-page textarea.form-control {
+    width: 100%;
+    height: 46px;
+    border: 1px solid rgba(28, 42, 74, 0.12);
+    border-radius: 10px;
+    padding: 0 0.8rem;
+    font: inherit;
+}
+
+.dashboard-page textarea.form-control {
+    height: auto;
+    padding: 0.8rem;
+}
+
+@media (max-width: 860px) {
+    .dashboard-courses {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .dashboard-page__inner {
+        width: calc(100% - 1rem);
+        gap: 0.75rem;
+    }
+
+    .dashboard-head h2 {
+        font-size: 1.1rem;
+    }
+}

@@ -1,0 +1,318 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}codenest | Instructor: {{ instructor.name }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/profile.css' %}">
+<style>
+.instructor-profile-hero {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+    margin: 2.5rem 0;
+}
+
+.instructor-profile-card,
+.instructor-profile-stats,
+.instructor-profile-section {
+    background: #ffffff;
+    border-radius: 28px;
+    box-shadow: 0 24px 70px rgba(16, 24, 40, 0.08);
+    overflow: hidden;
+}
+
+.instructor-profile-image-wrap {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    border-radius: 32px;
+    overflow: hidden;
+    box-shadow: 0 18px 45px rgba(16, 24, 40, 0.08);
+}
+
+.instructor-profile__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.instructor-profile-card {
+    padding: 2rem;
+}
+
+.instructor-profile-card h2 {
+    margin: 0;
+    font-size: 2.2rem;
+    letter-spacing: -0.03em;
+    color: #111827;
+}
+
+.profile-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 1rem 0 1.5rem;
+    padding: 0.7rem 1rem;
+    border-radius: 999px;
+    background: rgba(59, 130, 246, 0.12);
+    color: #1d4ed8;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.instructor-profile-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    color: #6b7280;
+    font-size: 0.95rem;
+}
+
+.instructor-profile-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.instructor-profile-meta span::before {
+    content: "•";
+    color: #d1d5db;
+    margin-right: 0.6rem;
+}
+
+.instructor-profile-meta span:first-child::before {
+    content: "";
+    margin-right: 0;
+}
+
+.instructor-profile-summary {
+    margin-top: 1.8rem;
+    line-height: 1.8;
+    color: #4b5563;
+}
+
+.instructor-profile-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    padding: 1.5rem;
+}
+
+.stats-card {
+    background: #f8fafc;
+    border-radius: 20px;
+    padding: 1.2rem 1.25rem;
+    text-align: center;
+}
+
+.stats-card__value {
+    margin: 0;
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+.stats-card__label {
+    margin: 0.5rem 0 0;
+    color: #6b7280;
+    font-size: 0.95rem;
+}
+
+.instructor-profile-section {
+    margin-top: 2rem;
+    padding: 2rem;
+}
+
+.instructor-profile-section h3 {
+    margin: 0 0 1.5rem;
+    font-size: 1.5rem;
+    color: #111827;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 0.85rem;
+}
+
+.instructor-profile-timeline {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.instructor-profile-item {
+    padding: 1.5rem;
+    border-radius: 22px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+}
+
+.instructor-profile-item-title {
+    margin: 0 0 0.35rem;
+    font-size: 1.05rem;
+    color: #111827;
+    font-weight: 700;
+}
+
+.instructor-profile-item-meta {
+    margin: 0 0 0.75rem;
+    color: #6b7280;
+    font-size: 0.95rem;
+}
+
+.instructor-profile-item-desc {
+    margin: 0;
+    line-height: 1.8;
+    color: #4b5563;
+}
+
+.instructor-profile-link {
+    color: #1d4ed8;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.instructor-placeholder {
+    color: #6b7280;
+    text-align: center;
+    padding: 1.6rem 0;
+    background: #f8fafc;
+    border-radius: 20px;
+    border: 1px dashed #d1d5db;
+}
+
+@media (max-width: 900px) {
+    .instructor-profile-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .instructor-profile-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .instructor-profile-stats {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+{% endblock %}
+
+{% block main %}
+{% include 'elements/course/heading.html' with page_title=instructor.name %}
+
+<section class="instructor-profile-hero">
+    <div class="instructor-profile-image-wrap">
+        {% if instructor.profile_image %}
+            <img class="instructor-profile__image" src="{{ instructor.profile_image.url }}" alt="{{ instructor.name }}">
+        {% else %}
+            <img class="instructor-profile__image" src="{% static 'images/media/c1.png' %}" alt="{{ instructor.name }}">
+        {% endif %}
+    </div>
+
+    <div class="instructor-profile-card">
+        <h2>{{ instructor.name }}</h2>
+        <div class="profile-badge">{{ instructor.get_role_display }}</div>
+        <div class="instructor-profile-meta">
+            <span>{{ courses.count }} Course{{ courses.count|pluralize }}</span>
+            <span>{{ instructor.student_count }} Student{{ instructor.student_count|pluralize }}</span>
+            {% if instructor.bio %}
+                <span>{{ instructor.bio|truncatewords:18 }}</span>
+            {% endif %}
+        </div>
+        {% if instructor.bio %}
+            <p class="instructor-profile-summary">{{ instructor.bio }}</p>
+        {% endif %}
+    </div>
+</section>
+
+<section class="instructor-profile-stats">
+    <div class="stats-card">
+        <p class="stats-card__value">{{ courses.count }}</p>
+        <p class="stats-card__label">Courses Published</p>
+    </div>
+    <div class="stats-card">
+        <p class="stats-card__value">{{ instructor.student_count }}</p>
+        <p class="stats-card__label">Students Enrolled</p>
+    </div>
+    <div class="stats-card">
+        <p class="stats-card__value">{{ instructor.experiences.count|default:0 }}</p>
+        <p class="stats-card__label">Professional Experiences</p>
+    </div>
+</section>
+
+<section class="instructor-profile-section">
+    <h3>Courses</h3>
+    {% if courses %}
+        <div class="instructor-profile-timeline">
+            {% for course in courses %}
+            <div class="instructor-profile-item">
+                <p class="instructor-profile-item-title"><a class="instructor-profile-link" href="{% url 'course_detail' course.id %}">{{ course.title }}</a></p>
+                <p class="instructor-profile-item-meta">{% if course.category %}{{ course.category.name }}{% else %}Uncategorized{% endif %} · {{ course.duration|default:'N/A' }} months</p>
+                <p class="instructor-profile-item-desc">{{ course.description|truncatewords:28 }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="instructor-placeholder">No courses found yet.</div>
+    {% endif %}
+</section>
+
+{% if instructor.experiences.all %}
+<section class="instructor-profile-section">
+    <h3>Professional Experience</h3>
+    <div class="instructor-profile-timeline">
+        {% for experience in instructor.experiences.all %}
+        <div class="instructor-profile-item">
+            <p class="instructor-profile-item-title">{{ experience.job_title }} at {{ experience.company }}</p>
+            <p class="instructor-profile-item-meta">{{ experience.get_employment_type_display }} · {{ experience.start_date|date:"M Y" }} - {% if experience.current %}Present{% else %}{{ experience.end_date|date:"M Y" }}{% endif %}</p>
+            {% if experience.description %}
+                <p class="instructor-profile-item-desc">{{ experience.description }}</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+{% if instructor.educations.all %}
+<section class="instructor-profile-section">
+    <h3>Education</h3>
+    <div class="instructor-profile-timeline">
+        {% for education in instructor.educations.all %}
+        <div class="instructor-profile-item">
+            <p class="instructor-profile-item-title">{{ education.degree }} in {{ education.field_of_study }}</p>
+            <p class="instructor-profile-item-meta">{{ education.school }} · {{ education.start_date|date:"Y" }} - {% if education.end_date %}{{ education.end_date|date:"Y" }}{% else %}Present{% endif %}</p>
+            {% if education.grade %}
+                <p class="instructor-profile-item-meta">Grade: {{ education.grade }}</p>
+            {% endif %}
+            {% if education.activities %}
+                <p class="instructor-profile-item-desc"><strong>Activities:</strong> {{ education.activities }}</p>
+            {% endif %}
+            {% if education.description %}
+                <p class="instructor-profile-item-desc">{{ education.description }}</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+{% if instructor.certificates.all %}
+<section class="instructor-profile-section">
+    <h3>Certificates</h3>
+    <div class="instructor-profile-timeline">
+        {% for certificate in instructor.certificates.all %}
+        <div class="instructor-profile-item">
+            <p class="instructor-profile-item-title">{{ certificate.title }}</p>
+            <p class="instructor-profile-item-meta">{{ certificate.issuing_organization }} · Issued {{ certificate.issue_date|date:"M Y" }}{% if certificate.expiration_date %} · Expires {{ certificate.expiration_date|date:"M Y" }}{% endif %}</p>
+            {% if certificate.credential_url %}
+                <p class="instructor-profile-item-desc"><a class="instructor-profile-link" href="{{ certificate.credential_url }}" target="_blank">View Credential →</a></p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+{% endblock %}

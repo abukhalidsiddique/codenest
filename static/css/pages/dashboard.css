@@ -1,0 +1,133 @@
+@import url('./dashboard-common.css');
+
+.dashboard-head--dismissible {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.dashboard-head__content {
+    flex: 1;
+}
+
+.dashboard-head__close {
+    background: transparent;
+    border: none;
+    font-size: 2rem;
+    color: #1a2f69;
+    cursor: pointer;
+    padding: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+
+.dashboard-head__close:hover {
+    background: rgba(28, 42, 74, 0.08);
+}
+
+.dashboard-layout {
+    display: grid;
+    gap: 1.1rem;
+}
+
+.dashboard-section__header {
+    margin-bottom: 0.9rem;
+}
+
+.dashboard-section__title {
+    margin: 0;
+    color: #1a2f69;
+    font-size: 1.05rem;
+}
+
+.dashboard-section__subtitle {
+    margin: 0.3rem 0 0;
+    color: #5c6b8c;
+    font-size: 0.92rem;
+}
+
+.dashboard-section__header--with-action {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.8rem;
+}
+
+.section-add-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: #2ec677;
+    border-color: #2ec677;
+}
+
+.section-add-button:hover {
+    background: #26b068;
+    border-color: #26b068;
+}
+
+.dashboard-actions-section .dashboard-section__title {
+    margin-bottom: 0.2rem;
+}
+
+.dashboard-section__body {
+    display: grid;
+    gap: 1rem;
+}
+
+.dashboard-courses-section .dashboard-section__body {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.dashboard-courses-section .dashboard-course--empty {
+    grid-column: 1 / -1;
+}
+
+.dashboard-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.8rem;
+}
+
+.action-card {
+    border: 1px solid rgba(28, 42, 74, 0.12);
+    border-radius: 12px;
+    padding: 1rem;
+    background: #fff;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.action-card:hover {
+    border-color: #2ec677;
+    box-shadow: 0 4px 12px rgba(46, 198, 119, 0.1);
+}
+
+.action-card__title {
+    font-weight: 700;
+    color: #1a2f69;
+    font-size: 0.98rem;
+}
+
+.action-card__desc {
+    font-size: 0.88rem;
+    color: #5c6b8c;
+}
+
+@media (max-width: 860px) {
+    .dashboard-section__header--with-action {
+        flex-direction: column;
+    }
+
+    .dashboard-courses-section .dashboard-section__body {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,196 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}codenest | Instructor Profile Edit{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/profile.css' %}">
+<style>
+.edit-section {
+    background: #fff;
+    border-radius: 1rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    padding: 2rem 2.5rem;
+    margin: 2rem 0;
+}
+.edit-section h2 {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid #f3f3f3;
+    padding-bottom: 0.5rem;
+}
+.item-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.item-list__item {
+    background: #f9f9f9;
+    border-radius: 0.5rem;
+    padding: 1rem 1.5rem;
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #f0f0f0;
+}
+.item-list__item-title {
+    margin: 0 0 0.25rem 0;
+    font-weight: 600;
+    color: #333;
+}
+.item-list__item-meta {
+    margin: 0;
+    color: #888;
+    font-size: 0.9rem;
+}
+.item-list__actions {
+    display: flex;
+    gap: 0.5rem;
+}
+.item-list__btn {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 0.3rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+.item-list__btn-edit {
+    background: #007bff;
+    color: #fff;
+}
+.item-list__btn-edit:hover {
+    background: #0056b3;
+}
+.item-list__btn-delete {
+    background: #dc3545;
+    color: #fff;
+}
+.item-list__btn-delete:hover {
+    background: #c82333;
+}
+.add-btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    background: #28a745;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 0.3rem;
+    transition: all 0.2s ease;
+    margin-bottom: 1.5rem;
+}
+.add-btn:hover {
+    background: #218838;
+}
+.empty-state {
+    text-align: center;
+    padding: 2rem;
+    color: #888;
+}
+.empty-state p {
+    margin: 0 0 1rem 0;
+}
+</style>
+{% endblock %}
+
+{% block main %}
+{% include 'elements/course/heading.html' with page_title='Instructor Profile' %}
+
+<div style="max-width: 900px; margin: 0 auto; padding: 0 2rem;">
+    <!-- Certificates Section -->
+    <section class="edit-section">
+        <h2>Certificates & Credentials</h2>
+        <a href="{% url 'add_certificate' %}" class="add-btn">+ Add Certificate</a>
+        
+        {% if certificates %}
+            <ul class="item-list">
+                {% for cert in certificates %}
+                <li class="item-list__item">
+                    <div>
+                        <p class="item-list__item-title">{{ cert.title }}</p>
+                        <p class="item-list__item-meta">{{ cert.issuing_organization }} · Issued {{ cert.issue_date|date:"M Y" }}</p>
+                    </div>
+                    <div class="item-list__actions">
+                        <a href="{% url 'edit_certificate' cert.id %}" class="item-list__btn item-list__btn-edit">Edit</a>
+                        <form method="POST" action="{% url 'delete_certificate' cert.id %}" style="display: inline;" onsubmit="return confirm('Are you sure?');">
+                            {% csrf_token %}
+                            <button type="submit" class="item-list__btn item-list__btn-delete">Delete</button>
+                        </form>
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <div class="empty-state">
+                <p>No certificates added yet.</p>
+                <a href="{% url 'add_certificate' %}" class="add-btn">+ Add Certificate</a>
+            </div>
+        {% endif %}
+    </section>
+
+    <!-- Experiences Section -->
+    <section class="edit-section">
+        <h2>Professional Experience</h2>
+        <a href="{% url 'add_experience' %}" class="add-btn">+ Add Experience</a>
+        
+        {% if experiences %}
+            <ul class="item-list">
+                {% for exp in experiences %}
+                <li class="item-list__item">
+                    <div>
+                        <p class="item-list__item-title">{{ exp.job_title }} at {{ exp.company }}</p>
+                        <p class="item-list__item-meta">{{ exp.get_employment_type_display }} · {{ exp.start_date|date:"M Y" }} - {% if exp.current %}Currently{% else %}{{ exp.end_date|date:"M Y" }}{% endif %}</p>
+                    </div>
+                    <div class="item-list__actions">
+                        <a href="{% url 'edit_experience' exp.id %}" class="item-list__btn item-list__btn-edit">Edit</a>
+                        <form method="POST" action="{% url 'delete_experience' exp.id %}" style="display: inline;" onsubmit="return confirm('Are you sure?');">
+                            {% csrf_token %}
+                            <button type="submit" class="item-list__btn item-list__btn-delete">Delete</button>
+                        </form>
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <div class="empty-state">
+                <p>No experience added yet.</p>
+                <a href="{% url 'add_experience' %}" class="add-btn">+ Add Experience</a>
+            </div>
+        {% endif %}
+    </section>
+
+    <!-- Education Section -->
+    <section class="edit-section">
+        <h2>Education</h2>
+        <a href="{% url 'add_education' %}" class="add-btn">+ Add Education</a>
+        
+        {% if educations %}
+            <ul class="item-list">
+                {% for edu in educations %}
+                <li class="item-list__item">
+                    <div>
+                        <p class="item-list__item-title">{{ edu.degree }} in {{ edu.field_of_study }}</p>
+                        <p class="item-list__item-meta">{{ edu.school }} · {{ edu.start_date|date:"Y" }} - {% if edu.end_date %}{{ edu.end_date|date:"Y" }}{% else %}Present{% endif %}</p>
+                    </div>
+                    <div class="item-list__actions">
+                        <a href="{% url 'edit_education' edu.id %}" class="item-list__btn item-list__btn-edit">Edit</a>
+                        <form method="POST" action="{% url 'delete_education' edu.id %}" style="display: inline;" onsubmit="return confirm('Are you sure?');">
+                            {% csrf_token %}
+                            <button type="submit" class="item-list__btn item-list__btn-delete">Delete</button>
+                        </form>
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <div class="empty-state">
+                <p>No education added yet.</p>
+                <a href="{% url 'add_education' %}" class="add-btn">+ Add Education</a>
+            </div>
+        {% endif %}
+    </section>
+</div>
+
+{% endblock %}

@@ -1,0 +1,29 @@
+{% load static %}
+
+<section class="home-platform" aria-label="Best online learning platform">
+    <div class="home-platform__inner">
+        <div class="home-platform__content">
+            <p class="home-platform__eyebrow">Best Online Learning Platform</p>
+            <h2>
+                One Platform &amp; Many
+                <span class="home-platform__accent">Courses</span> For You
+            </h2>
+            <p>
+                From blogs to emails to ad copies, auto-generate catchy, original, and high-
+                converting copies in popular tones languages.
+            </p>
+
+            <ul class="home-platform__points">
+                <li>9/10 Average Satisfaction Rate</li>
+                <li>96% Completitation Rate</li>
+                <li>Friendly Environment &amp; Expert Teacher</li>
+            </ul>
+
+            <a class="home-platform__button" href="{% url 'course_index' %}">Explore Our Courses <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="home-platform__visual" aria-label="Platform visual">
+            <img src="{% static 'images/promo.png' %}" alt="Students using platform" class="home-platform__image">
+        </div>
+    </div>
+</section>

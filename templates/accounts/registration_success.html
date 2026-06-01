@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}codenest | Verify Email{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/auth.css' %}">
+{% endblock %}
+
+{% block main %}
+<section class="auth-shell">
+    <div class="auth-card" style="text-align: center;">
+        <h1>Registration Successful</h1>
+        <p style="margin-top: 15px; line-height: 1.5;">
+            An email with verification instructions has been sent to:<br>
+            <strong>{{ email }}</strong>
+        </p>
+        <p style="margin-top: 15px; margin-bottom: 25px; line-height: 1.5;">
+            Please check your inbox and click the verification link to activate your account. 
+            If you don't see it, check your spam or junk folder.
+        </p>
+        
+        <a href="{% url 'login' %}" class="button button--solid">Back to Login</a>
+    </div>
+</section>
+{% endblock %}

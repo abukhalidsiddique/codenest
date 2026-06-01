@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}codenest | {{ role|default:"Student" }} Dashboard{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/dashboard.css' %}">
+{% endblock %}
+
+{% block main %}
+{% include 'elements/course/heading.html' with page_title=role|add:" Dashboard"|default:"Student Dashboard" %}
+
+<section class="dashboard-page">
+    <div class="dashboard-page__inner">
+        <header class="dashboard-head dashboard-head--dismissible" data-dismiss-header>
+            <div class="dashboard-head__content">
+                <h2>Welcome, {{ user.name }}</h2>
+                <p>You are logged in as <strong>{{ role|default:"Student" }}</strong>.</p>
+            </div>
+            <button class="dashboard-head__close" data-close-header aria-label="Close welcome message">×</button>
+        </header>
+
+        {% if user.role == 'admin' %}
+            {% include 'elements/dash/admin_panel.html' %}
+        {% elif user.role == 'instructor' %}
+            {% include 'elements/dash/instructor_panel.html' %}
+        {% else %}
+            {% include 'elements/dash/student_panel.html' %}
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
+
+{% block js %}
+<script src="{% static 'js/pages/dashboard.js' %}" defer></script>
+{% endblock %}

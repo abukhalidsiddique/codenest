@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}codenest | Review Approval{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/dashboard.css' %}">
+{% endblock %}
+
+{% block main %}
+{% include 'elements/course/heading.html' with page_title='Review Approval Request' %}
+<section class="dashboard-page">
+    <div class="dashboard-page__inner dashboard-review-page">
+        <article class="dashboard-surface">
+            <header class="dashboard-section__header">
+                <h3 class="dashboard-section__title">{{ approval.title }}</h3>
+                <p class="dashboard-section__subtitle">Review the request and publish or reject changes.</p>
+            </header>
+            <div class="approval-detail-grid">
+                <div>
+                    <p><strong>Course:</strong> {{ approval.course.title }}</p>
+                    <p><strong>Requested by:</strong> {{ approval.requested_by.name }}</p>
+                    <p><strong>Action type:</strong> {{ approval.get_action_type_display }}</p>
+                    <p><strong>Status:</strong> {{ approval.get_status_display }}</p>
+                    <p><strong>Requested on:</strong> {{ approval.created_at|date:'d M Y, H:i' }}</p>
+                    {% if approval.reviewed_by %}
+                        <p><strong>Reviewed by:</strong> {{ approval.reviewed_by.name }}</p>
+                        <p><strong>Reviewed on:</strong> {{ approval.reviewed_at|date:'d M Y, H:i' }}</p>
+                    {% endif %}
+                </div>
+                <div>
+                    <p><strong>Message:</strong></p>
+                    <div class="dashboard-surface dashboard-surface--small">
+                        <p>{{ approval.message }}</p>
+                    </div>
+                    {% if approval.module %}
+                        <p><strong>Module:</strong> {{ approval.module.title }}</p>
+                    {% endif %}
+                    {% if approval.lesson %}
+                        <p><strong>Lesson:</strong> {{ approval.lesson.title }}</p>
+                    {% endif %}
+                </div>
+            </div>
+            <form method="post" class="review-actions-form">
+                {% csrf_token %}
+                <button type="submit" name="action" value="approve" class="button button--solid">Approve and Publish</button>
+                <button type="submit" name="action" value="reject" class="button button--outline">Reject</button>
+            </form>
+            <a href="{% url 'approval_requests' %}" class="button button--outline">Back to Approvals</a>
+        </article>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,13 @@
+<section class="course-heading" aria-label="{{ page_title|default:'Page' }} page heading">
+    <div class="course-heading__inner">
+        <h1>{{ page_title|default:'Page Title' }}</h1>
+        <p class="course-heading__breadcrumb">
+            <a href="{% url 'home' %}">Home</a>
+            <span aria-hidden="true"> / </span>
+            <span aria-current="page">{{ page_title|default:'Page Title' }}</span>
+        </p>
+    </div>
+
+    <span class="course-heading__shape course-heading__shape--left" aria-hidden="true"></span>
+    <span class="course-heading__shape course-heading__shape--right" aria-hidden="true"></span>
+</section>

@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}codenest | View Students{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/dashboard-view-students.css' %}">
+{% endblock %}
+
+{% block main %}
+{% include 'elements/course/heading.html' with page_title="Course Students" %}
+<section class="dashboard-page">
+    <div class="dashboard-page__inner" style="max-width: 800px; margin: 0 auto;">
+        <h2>Students Enrolled in {{ course.title }}</h2>
+
+        {% if can_manage_enrollment %}
+        <div class="enroll-box" style="margin-bottom: 1.4rem;">
+            <h3 style="margin-top: 0;">Enroll New Student</h3>
+            <form method="post" class="enroll-form">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="add">
+                <div class="enroll-form__row">
+                    <div class="enroll-form__field">
+                        <label class="auth-form__label">Student</label>
+                        {{ enrollment_form.student }}
+                    </div>
+                    <button type="submit" class="button button--solid">Enroll</button>
+                </div>
+            </form>
+        </div>
+        {% endif %}
+
+        <table class="table students-table" style="width: 100%; border-collapse: collapse; margin-bottom: 2rem;">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Enrolled Date</th>
+                    <th>Lessons Finished</th>
+                    {% if can_manage_enrollment %}
+                    <th>Actions</th>
+                    {% endif %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in enrollment_rows %}
+                <tr>
+                    <td>{{ row.enrollment.user.name }}</td>
+                    <td>{{ row.enrollment.user.email }}</td>
+                    <td>{{ row.enrollment.enrolled_at|date:"d M Y, h:i A" }}</td>
+                    <td>{{ row.completed_lessons }} / {{ row.total_lessons }}</td>
+                    {% if can_manage_enrollment %}
+                    <td>
+                        <form method="post" style="margin: 0;">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="remove">
+                            <input type="hidden" name="enrollment_id" value="{{ row.enrollment.id }}">
+                            <button type="submit" class="button button--outline button--small">Remove</button>
+                        </form>
+                    </td>
+                    {% endif %}
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="{% if can_manage_enrollment %}5{% else %}4{% endif %}" style="padding: 10px; text-align: center;">No students are enrolled in this course yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <a href="{% url 'student_dashboard' %}" class="button button--outline">Back to Dashboard</a>
+    </div>
+</section>
+{% endblock %}

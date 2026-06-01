@@ -1,0 +1,178 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}codenest | Checkout{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/checkout.css' %}">
+{% endblock %}
+
+{% block main %}
+{% include 'elements/course/heading.html' with page_title='Order Process' %}
+
+<section class="checkout-page">
+    <div class="checkout-page__inner">
+        <div class="checkout-grid">
+            <!-- Order Summary -->
+            <div class="checkout-card checkout-card--summary">
+                <h2>Order Summary</h2>
+                {% if cart.items %}
+                <ul class="checkout-list">
+                    {% for item in cart.items %}
+                    <li>
+                        <span>{{ item.name }}</span>
+                        <strong>{{ item.line_total }} Taka</strong>
+                    </li>
+                    {% endfor %}
+                </ul>
+                <div class="checkout-total">
+                    Total: <strong>{{ cart.total }} Taka</strong>
+                </div>
+                {% else %}
+                <p>Your cart is empty.</p>
+                <a href="{% url 'course_index' %}" class="button button--outline">Browse Courses</a>
+                {% endif %}
+            </div>
+
+            <!-- Payment Form -->
+            {% if cart.items %}
+            <div class="checkout-card checkout-card--payment">
+                <h2>Payment Method</h2>
+                <form method="post" id="payment-form" class="payment-form">
+                    {% csrf_token %}
+
+                    <!-- Payment Method Selection -->
+                    <div class="payment-methods">
+                        <label class="payment-method__label">Select Payment Method:</label>
+                        <div class="payment-options">
+                            <label class="payment-option">
+                                <input type="radio" name="payment_method" value="bkash" checked>
+                                <span class="payment-option__box">
+                                    <span class="payment-option__icon">💳</span>
+                                    <span class="payment-option__name">bKash</span>
+                                </span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment_method" value="nagad">
+                                <span class="payment-option__box">
+                                    <span class="payment-option__icon">📱</span>
+                                    <span class="payment-option__name">Nagad</span>
+                                </span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment_method" value="card">
+                                <span class="payment-option__box">
+                                    <span class="payment-option__icon">💳</span>
+                                    <span class="payment-option__name">Card</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Customer Information -->
+                    <fieldset class="payment-fieldset">
+                        <legend>Customer Information</legend>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="customer_name">Full Name *</label>
+                                <input type="text" id="customer_name" name="customer_name" 
+                                       class="form-control" value="{{ user.name }}" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="customer_phone">Phone Number *</label>
+                                <input type="text" id="customer_phone" name="customer_phone" 
+                                       class="form-control" value="{{ user.phone }}" placeholder="01XXXXXXXXX" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="customer_email">Email Address *</label>
+                            <input type="email" id="customer_email" name="customer_email" 
+                                   class="form-control" value="{{ user.email }}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="notes">Additional Notes (Optional)</label>
+                            <textarea id="notes" name="notes" class="form-control" rows="3" 
+                                      placeholder="Any special instructions..."></textarea>
+                        </div>
+                    </fieldset>
+
+                    <!-- Fake Payment Details (shown based on selection) -->
+                    <div id="payment-details" class="payment-details">
+                        <!-- bKash Details -->
+                        <div id="bkash-details" class="payment-detail-panel">
+                            <h4>bKash Payment</h4>
+                            <p>Send <strong>{{ cart.total }} Taka</strong> to:</p>
+                            <div class="payment-account">
+                                <span class="account-label">bKash Number:</span>
+                                <span class="account-value">017XXXXXXXX</span>
+                            </div>
+                            <div class="payment-account">
+                                <span class="account-label">Reference:</span>
+                                <span class="account-value">CODENEST-{{ user.id|slice:":8" }}</span>
+                            </div>
+                            <p class="payment-note">After payment, click "Pay Now" to complete your order.</p>
+                        </div>
+
+                        <!-- Nagad Details -->
+                        <div id="nagad-details" class="payment-detail-panel" style="display: none;">
+                            <h4>Nagad Payment</h4>
+                            <p>Send <strong>{{ cart.total }} Taka</strong> to:</p>
+                            <div class="payment-account">
+                                <span class="account-label">Nagad Number:</span>
+                                <span class="account-value">018XXXXXXXX</span>
+                            </div>
+                            <div class="payment-account">
+                                <span class="account-label">Reference:</span>
+                                <span class="account-value">CODENEST-{{ user.id|slice:":8" }}</span>
+                            </div>
+                            <p class="payment-note">After payment, click "Pay Now" to complete your order.</p>
+                        </div>
+
+                        <!-- Card Details -->
+                        <div id="card-details" class="payment-detail-panel" style="display: none;">
+                            <h4>Card Payment</h4>
+                            <p>Enter your card details below:</p>
+                            <div class="form-group">
+                                <label for="card_number">Card Number</label>
+                                <input type="text" id="card_number" name="card_number" 
+                                       class="form-control" placeholder="1234 5678 9012 3456" maxlength="19">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="card_expiry">Expiry Date</label>
+                                    <input type="text" id="card_expiry" name="card_expiry" 
+                                           class="form-control" placeholder="MM/YY" maxlength="5">
+                                </div>
+                                <div class="form-group">
+                                    <label for="card_cvv">CVV</label>
+                                    <input type="text" id="card_cvv" name="card_cvv" 
+                                           class="form-control" placeholder="123" maxlength="3">
+                                </div>
+                            </div>
+                            <p class="payment-note">This is a demo - no real charge will be made.</p>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="button button--solid button--full payment-submit">
+                        Complete Order ({{ cart.total }} Taka)
+                    </button>
+
+                    <p class="payment-disclaimer">
+                        By completing this order, you agree to our terms and conditions.
+                        This is a fake payment gateway for demonstration purposes only.
+                    </p>
+                </form>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block js %}
+<script src="{% static 'js/checkout.js' %}" defer></script>
+{% endblock %}

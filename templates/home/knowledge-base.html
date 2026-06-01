@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}codenest | Knowledge Base{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/knowledge-base.css' %}">
+{% endblock %}
+
+{% block main %}
+{% include 'elements/course/heading.html' with page_title='Knowledge Base' %}
+
+<section class="info-page">
+    <div class="info-section info-grid">
+        <article class="card">
+            <h2>Frequently Asked Questions</h2>
+            <p>Quick answers for the most common student questions about learning, billing, and certificates.</p>
+
+            <div class="faq-list" role="list">
+                <details class="faq-item" open>
+                    <summary>How do I enroll in a course?</summary>
+                    <p>
+                        Open the course page, click Enroll, and complete the checkout process. Once payment is confirmed,
+                        the course appears in your dashboard instantly.
+                    </p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Do I get a certificate after completion?</summary>
+                    <p>
+                        Yes. After completing all required lessons and assessments, you can download your completion
+                        certificate from your profile.
+                    </p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Can I learn from mobile devices?</summary>
+                    <p>
+                        Absolutely. The platform is optimized for desktop, tablet, and mobile so you can continue learning
+                        from anywhere.
+                    </p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>What payment methods are supported?</summary>
+                    <p>
+                        We support major cards and popular digital payment gateways. Available methods may vary based on
+                        your region.
+                    </p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>How can I contact support?</summary>
+                    <p>
+                        You can use the Contact page form or email us at example@yourmail.com for account help,
+                        technical issues, and enrollment questions.
+                    </p>
+                </details>
+            </div>
+        </article>
+
+        <aside class="card">
+            <h3>Need More Help?</h3>
+            <p>
+                If your answer is not listed here, send us a message through the Contact page and our support team will
+                assist you as quickly as possible.
+            </p>
+            <ul class="highlight-list">
+                <li>Account and login support</li>
+                <li>Payment and invoice help</li>
+                <li>Course access troubleshooting</li>
+                <li>Certificate and progress questions</li>
+            </ul>
+        </aside>
+    </div>
+</section>
+{% endblock %}

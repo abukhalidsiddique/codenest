@@ -1,0 +1,46 @@
+@import url('./dashboard-common.css');
+
+/* Page-specific styles for View Students table */
+
+.table {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table tbody tr td:first-child {
+    font-weight: 700;
+    color: #1a2f69;
+}
+
+.table tbody tr td:last-child {
+    text-align: right;
+    min-width: 90px;
+}
+
+.enroll-box {
+    border: 1px solid rgba(28, 42, 74, 0.12);
+    border-radius: 12px;
+    background: #fff;
+    padding: 1rem;
+}
+
+.enroll-form__row {
+    display: flex;
+    gap: 0.8rem;
+    align-items: end;
+}
+
+.enroll-form__field {
+    flex: 1;
+}
+
+.students-table thead th {
+    text-align: left;
+    border-bottom: 2px solid rgba(28, 42, 74, 0.2);
+    padding: 10px;
+}
+
+.students-table tbody td {
+    padding: 10px;
+    border-bottom: 1px solid rgba(28, 42, 74, 0.08);
+}

@@ -1,0 +1,169 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}codenest{% endblock %}</title>
+    <meta name="description" content="codenest e-learning platform">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    <link rel="stylesheet" href="{% static 'css/elements/notifications.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="site-body">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header" data-site-header>
+        <div class="site-header__inner">
+            <a class="brand" href="{% url 'home' %}" aria-label="codenest home">
+                <img src="{% static 'images/logo.png' %}" alt="codenest" class="brand__logo">
+            </a>
+
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" data-nav-toggle>
+                <span class="nav-toggle__bar"></span>
+                <span class="nav-toggle__bar"></span>
+                <span class="nav-toggle__bar"></span>
+                <span class="sr-only">Toggle navigation</span>
+            </button>
+
+            <div class="site-header__nav" id="primary-navigation" data-nav-panel>
+                <nav class="primary-nav" aria-label="Primary navigation">
+                    <a class="primary-nav__link" href="{% url 'home' %}">Home</a>
+                    <a class="primary-nav__link" href="{% url 'about_us' %}">About Us</a>
+                    <a class="primary-nav__link" href="{% url 'instructors' %}">Instructors</a>
+                    <a class="primary-nav__link" href="{% url 'course_index' %}">Courses</a>
+                    <a class="primary-nav__link" href="{% url 'contact' %}">Contact</a>
+                </nav>
+
+                <div class="site-header__actions">
+                    <button class="icon-link icon-link--button" type="button" aria-label="Cart" data-cart-toggle>
+                        <span aria-hidden="true">🛒</span>
+                        <span class="icon-link__badge" data-cart-count>0</span>
+                    </button>
+
+                    {% if user.is_authenticated %}
+                        <button class="icon-link icon-link--button" type="button" aria-label="Notifications" data-notification-toggle>
+                            <span aria-hidden="true">🔔</span>
+                            <span class="icon-link__badge" data-notification-count>0</span>
+                        </button>
+                        <a class="button button--outline" href="{% url 'profile' %}">Profile</a>
+                        <a class="button button--outline" href="{% url 'student_dashboard' %}">Dashboard</a>
+                        <form class="header-logout-form" action="{% url 'logout' %}" method="post">
+                            {% csrf_token %}
+                            <button type="submit" class="button button--solid">Logout</button>
+                        </form>
+                    {% else %}
+                        <a class="button button--solid" href="{% url 'login' %}">Login</a>
+                        <a class="button button--outline" href="{% url 'register' %}">Sign Up</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </header>
+
+    {% include 'elements/cart/drawer.html' %}
+
+    {% if user.is_authenticated %}
+        {% include 'elements/notifications/popup.html' %}
+    {% endif %}
+
+    <main id="main-content" class="site-main">
+
+         {% if messages %}
+            <div class="messages" aria-live="polite">
+                {% for message in messages %}
+                    <div class="message message--{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        
+         {% block content %}{% endblock %}
+         {% block extra_content %}{% endblock %}
+         
+        {% block main %}{% endblock %}
+    </main>
+
+    <footer class="site-footer" id="footer">
+        <div class="site-footer__inner">
+            <div class="site-footer__brand">
+                <a class="brand brand--footer" href="{% url 'home' %}">
+                    <img src="{% static 'images/logo.png' %}" alt="codenest" class="brand__logo">
+                </a>
+                <p>
+                    A focused learning space built for students who want structured courses, clear progress, and a simple learning flow.
+                </p>
+                <div class="social-links" aria-label="Social links">
+                    <a href="#">TW</a>
+                    <a href="#">FB</a>
+                    <a href="#">INS</a>
+                    <a href="#">YT</a>
+                </div>
+            </div>
+
+            <div class="site-footer__group">
+                <h2>Courses</h2>
+                <a href="{% url 'course_index' %}">All Courses</a>
+                <a href="{% url 'course_index' %}">Creative Writing</a>
+                <a href="{% url 'course_index' %}">Digital Marketing</a>
+                <a href="{% url 'course_index' %}">Website Development</a>
+            </div>
+
+            <div class="site-footer__group">
+                <h2>Company</h2>
+                <a href="{% url 'about_us' %}">About Us</a>
+                <a href="{% url 'instructors' %}">Our Instructors</a>
+                <a href="{% url 'knowledge_base' %}">Knowledge Base</a>
+                <a href="#">Affiliate Program</a>
+                <a href="#">Support Team</a>
+            </div>
+
+            <div class="site-footer__group">
+                <h2>Contact Info</h2>
+                <div class="contact-card">
+                    <span class="contact-card__icon">⌂</span>
+                    <div>
+                        <strong>Office Address</strong>
+                        <p>California, USA</p>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <span class="contact-card__icon">✉</span>
+                    <div>
+                        <strong>Email Address</strong>
+                        <p>example@yourmail.com</p>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <span class="contact-card__icon">☎</span>
+                    <div>
+                        <strong>Phone number</strong>
+                        <p>+88 457 845 695</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="site-footer__bottom">
+            <p>© 2026. All Rights Reserved.</p>
+            <div class="site-footer__legal">
+                <a href="#">Terms of use</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Cookie Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" type="button" aria-label="Back to top" data-back-to-top>
+        ↑
+    </button>
+
+    <script src="{% static 'js/main.js' %}" defer></script>
+    <script src="{% static 'js/cart.js' %}" defer></script>
+    {% block js %}{% endblock %}
+</body>
+</html>

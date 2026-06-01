@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}codenest | Edit Course{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/dashboard-edit-course.css' %}">
+{% endblock %}
+
+{% block main %}
+{% include 'elements/course/heading.html' with page_title="Edit Course" %}
+<section class="dashboard-page">
+    <div class="dashboard-page__inner dashboard-edit-page">
+        <header class="edit-page-head">
+            <div>
+                <h2>Manage "{{ course.title }}"</h2>
+                <p>Review course information and update only when needed.</p>
+            </div>
+            <div class="edit-page-head__actions">
+                {% if is_edit_mode %}
+                    <a href="{% url 'edit_course' course.id %}" class="button button--outline button--small">View Only</a>
+                {% else %}
+                    <a href="{% url 'edit_course' course.id %}?mode=edit" class="button button--solid button--small">Edit Course</a>
+                {% endif %}
+            </div>
+        </header>
+
+        <article class="course-summary dashboard-surface">
+            <h3>Course Information</h3>
+            <div class="course-summary__grid">
+                <p><strong>Title:</strong> {{ course.title }}</p>
+                <p><strong>Main Instructor:</strong> {{ course.instructor.name }}</p>
+                <p>
+                    <strong>Additional Instructors:</strong>
+                    {% if course.additional_instructors.exists %}
+                        {% for ins in course.additional_instructors.all %}
+                            {{ ins.name }}{% if not forloop.last %}, {% endif %}
+                        {% endfor %}
+                    {% else %}
+                        None
+                    {% endif %}
+                </p>
+                <p><strong>Category:</strong> {{ course.category|default:'N/A' }}</p>
+                <p><strong>Duration:</strong> {{ course.duration|default:'N/A' }}</p>
+                <p><strong>Price:</strong> {{ course.price }}</p>
+                <p><strong>Published:</strong> {% if course.is_published %}Yes{% else %}No{% endif %}</p>
+            </div>
+        </article>
+
+        {% if pending_request %}
+            <article class="dashboard-surface dashboard-surface--warning">
+                <h3>Pending Approval</h3>
+                <p>{{ pending_request.title }} — requested by {{ pending_request.requested_by.name }} on {{ pending_request.created_at|date:'d M Y, H:i' }}.</p>
+                <a href="{% url 'review_approval_request' pending_request.id %}" class="button button--small button--outline">Review Request</a>
+            </article>
+        {% endif %}
+
+        {% if is_edit_mode %}
+            <div class="edit-section-header">
+                <h3>Main Course Info</h3>
+                <span class="section-edit-tag">Editing</span>
+            </div>
+            <form method="post" enctype="multipart/form-data" class="auth-form dashboard-surface">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="auth-form__errors" role="alert" aria-live="polite">
+                        {% for error in form.non_field_errors %}
+                            <p>{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                {% for field in form %}
+                    <div class="form-field-row">
+                        <label class="auth-form__label">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                            <p class="auth-form__field-error" role="alert">{{ field.errors|join:', ' }}</p>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+                <div class="edit-page-actions">
+                    <button type="submit" class="button button--solid">Save Main Info</button>
+                    <a href="{% url 'edit_course' course.id %}" class="button button--outline">Cancel</a>
+                </div>
+            </form>
+        {% endif %}
+
+        <div class="edit-section-header">
+            <h3>Modules</h3>
+            <span class="section-edit-tag">Manage</span>
+        </div>
+        <div class="module-toolbar">
+            <a href="{% url 'add_module' course.id %}" class="button button--solid button--small">+ Add Module</a>
+        </div>
+        <div class="modules-list">
+            {% for module in modules %}
+            <article class="module-card">
+                <details>
+                    <summary class="module-card__summary">
+                        <div>
+                            <h4 style="margin: 0;">{{ module.title }}</h4>
+                            <small>Order: {{ module.order_index }}</small>
+                        </div>
+                        <span class="module-card__hint">Click to view lessons</span>
+                    </summary>
+
+                    <div class="module-card__head">
+                        <div class="module-actions">
+                            <a href="{% url 'edit_module' course.id module.id %}" class="button button--outline button--small">Edit Module</a>
+                            <a href="{% url 'add_lesson' course.id module.id %}" class="button button--solid button--small">+ Add Lesson</a>
+                            <a href="{% url 'add_quiz_lesson' course.id module.id %}" class="button button--solid button--small">+ Add Quiz Lesson</a>
+                            <form method="post" action="{% url 'delete_module' course.id module.id %}" style="display:inline; margin-left: 0.5rem;" onsubmit="return confirm('Delete this module and all its lessons?');">
+                                {% csrf_token %}
+                                <button type="submit" class="button button--danger button--small">Delete Module</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="module-card__lessons">
+                        <h5>Lessons</h5>
+                        <ul>
+                            {% for lesson in module.lessons.all %}
+                            <li>
+                                <span>{{ lesson.title }} ({{ lesson.get_content_type_display }})</span>
+                                <a href="{% url 'edit_lesson' course.id module.id lesson.id %}" class="button button--outline button--small">Edit Lesson</a>
+                                <a href="{% url 'edit_lesson_quiz' course.id module.id lesson.id %}" class="button button--solid button--small">{% if lesson.quizzes.first %}Quiz{% else %}Add Quiz{% endif %}</a>
+                                <form method="post" action="{% url 'delete_lesson' course.id module.id lesson.id %}" style="display:inline; margin-left: 0.5rem;" onsubmit="return confirm('Delete this lesson?');">
+                                    {% csrf_token %}
+                                    <button type="submit" class="button button--danger button--small">Delete</button>
+                                </form>
+                            </li>
+                            {% empty %}
+                            <li>No lessons in this module yet.</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </details>
+            </article>
+            {% empty %}
+            <article class="module-card">
+                <p>No modules found for this course.</p>
+            </article>
+            {% endfor %}
+        </div>
+        <a href="{% url 'student_dashboard' %}" class="button button--outline">Back to Dashboard</a>
+    </div>
+</section>
+{% endblock %}

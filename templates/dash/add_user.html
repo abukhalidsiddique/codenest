@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}codenest | Add User{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/dashboard-edit-user.css' %}">
+{% endblock %}
+
+{% block main %}
+{% include 'elements/course/heading.html' with page_title="Add User" %}
+<section class="dashboard-page">
+    <div class="dashboard-page__inner" style="max-width: 720px; margin: 0 auto;">
+        <div class="edit-user-header">
+            <h2>Create New User</h2>
+            <p class="edit-user-email">Set profile, role, status, and verification info.</p>
+        </div>
+
+        <form method="post" enctype="multipart/form-data" class="auth-form" style="margin-bottom: 2rem;">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="auth-form__errors" role="alert" aria-live="polite">
+                    {% for error in form.non_field_errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+                <div style="margin-bottom: 1rem;">
+                    <label class="auth-form__label">{{ field.label }}</label>
+                    {% if field.field.widget.input_type == 'checkbox' %}
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            {{ field }}
+                            <span>{{ field.label }}</span>
+                        </div>
+                    {% else %}
+                        {{ field }}
+                    {% endif %}
+                    {% if field.help_text %}
+                        <p class="edit-user-help">{{ field.help_text }}</p>
+                    {% endif %}
+                    {% if field.errors %}
+                        <p class="auth-form__field-error" role="alert">{{ field.errors|join:', ' }}</p>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                <button type="submit" class="button button--solid">Create User</button>
+                <a href="{% url 'view_all_users' %}" class="button button--outline">Cancel</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

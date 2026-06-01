@@ -1,0 +1,5 @@
+/env
+E-Learning.code-workspace
+# .gitignore
+*.pyc
+__pycache__/

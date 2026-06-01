@@ -1,0 +1,459 @@
+@import url('../elements/course/heading.css');
+
+.dash-lesson {
+    padding: 2.2rem 0 4rem;
+}
+
+.dash-lesson__inner {
+    width: min(1240px, calc(100% - 2rem));
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 1rem;
+}
+
+.dash-lesson__content,
+.dash-lesson__sidebar {
+    border: 1px solid rgba(28, 42, 74, 0.12);
+    border-radius: 16px;
+    background: #fff;
+    padding: 1rem;
+}
+
+.dash-lesson__content h2,
+.dash-lesson__sidebar h3 {
+    margin: 0;
+    color: #1a2f69;
+}
+
+.dash-lesson__content p {
+    color: #5c6b8c;
+}
+
+.dash-lesson__header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(28, 42, 74, 0.1);
+}
+
+.dash-lesson__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.9rem;
+    color: #5c6b8c;
+}
+
+/* Completion Status */
+.lesson-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+    background: rgba(46, 198, 119, 0.06);
+    border-radius: 10px;
+    border: 1px solid rgba(46, 198, 119, 0.15);
+    margin-bottom: 1.5rem;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.status-badge--completed {
+    background: #2ec677;
+    color: white;
+}
+
+.status-badge--pending {
+    background: #f4a500;
+    color: #1a2f69;
+}
+
+.status-icon {
+    font-size: 1.1rem;
+}
+
+.inline-form {
+    display: inline;
+    margin: 0;
+}
+
+.inline-form .button {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+}
+
+.button--success {
+    background: #2ec677;
+    border-color: #2ec677;
+}
+
+.button--disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.dash-lesson__text {
+    color: #1a2f69;
+}
+
+.dash-lesson__nav {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: space-between;
+}
+
+.dash-lesson__sidebar ul {
+    list-style: none;
+    margin: 0.7rem 0 0;
+    padding: 0;
+}
+
+.dash-lesson__sidebar li {
+    padding: 0.55rem 0.7rem;
+    border-radius: 10px;
+}
+
+.dash-lesson__sidebar li.is-active {
+    background: rgba(40, 199, 111, 0.14);
+}
+
+.dash-lesson__sidebar a {
+    color: #1a2f69;
+}
+
+@media (max-width: 920px) {
+    .dash-lesson__inner {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Comments Section */
+.lesson-comments-section {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 2px solid rgba(28, 42, 74, 0.08);
+}
+
+.lesson-comments-section h3 {
+    color: #1a2f69;
+    margin: 0 0 1.5rem 0;
+    font-size: 1.3rem;
+}
+
+.lesson-comments-section h4 {
+    color: #1a2f69;
+    margin: 0 0 1rem 0;
+    font-size: 1rem;
+}
+
+.comment-form-container {
+    background: rgba(46, 198, 119, 0.04);
+    padding: 1.2rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    border: 1px solid rgba(46, 198, 119, 0.1);
+}
+
+.comment-textarea,
+.reply-textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid rgba(28, 42, 74, 0.15);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: #1a2f69;
+}
+
+.comment-textarea:focus,
+.reply-textarea:focus {
+    outline: none;
+    border-color: #2ec677;
+    box-shadow: 0 0 0 3px rgba(46, 198, 119, 0.1);
+}
+
+.error-message {
+    color: #cc0000;
+    background: #ffe6e6;
+    padding: 0.75rem;
+    border-radius: 8px;
+    border: 1px solid #ff4d4d;
+    margin-top: 0.5rem;
+}
+
+.comments-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.comment,
+.reply {
+    background: #f8f9fb;
+    padding: 1rem;
+    border-radius: 10px;
+    border: 1px solid rgba(28, 42, 74, 0.08);
+}
+
+.comment-header,
+.reply-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.9rem;
+}
+
+.comment-header strong,
+.reply-header strong {
+    color: #1a2f69;
+    font-weight: 700;
+}
+
+.comment-time,
+.reply-time {
+    color: #8899aa;
+    font-size: 0.85rem;
+    margin-left: auto;
+}
+
+.reply-role {
+    background: #e6f5ff;
+    color: #0066cc;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.comment-content,
+.reply-content {
+    color: #3d5a80;
+    line-height: 1.5;
+    margin-bottom: 0.75rem;
+    word-wrap: break-word;
+}
+
+.comment-actions {
+    margin-top: 0.75rem;
+}
+
+.reply-btn {
+    background: none;
+    border: none;
+    color: #2ec677;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0;
+}
+
+.reply-btn:hover {
+    text-decoration: underline;
+}
+
+.reply-form-container {
+    background: rgba(46, 198, 119, 0.05);
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid rgba(46, 198, 119, 0.1);
+}
+
+.reply-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.replies-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.reply {
+    background: #fff;
+    border: 1px solid rgba(46, 198, 119, 0.08);
+    border-left: 4px solid rgba(46, 198, 119, 0.35);
+}
+
+.reply-tag {
+    background: #eef6ff;
+    color: #2b5da8;
+    padding: 0.15rem 0.45rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.no-comments {
+    text-align: center;
+    color: #8899aa;
+    padding: 2rem 1rem;
+    font-style: italic;
+}
+
+.loading {
+    text-align: center;
+    color: #8899aa;
+    padding: 2rem 1rem;
+}
+
+.mention-box {
+    position: relative;
+}
+
+.mention-dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    width: min(420px, 100%);
+    max-height: 220px;
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid rgba(28, 42, 74, 0.16);
+    border-radius: 10px;
+    box-shadow: 0 10px 24px rgba(28, 42, 74, 0.14);
+    z-index: 10;
+    padding: 0.25rem;
+}
+
+.mention-item {
+    width: 100%;
+    border: 0;
+    background: #fff;
+    text-align: left;
+    border-radius: 8px;
+    padding: 0.5rem 0.65rem;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+}
+
+.mention-item:hover,
+.mention-item.is-active {
+    background: rgba(46, 198, 119, 0.08);
+}
+
+.mention-item__name {
+    color: #1a2f69;
+    font-weight: 700;
+    font-size: 0.88rem;
+}
+
+.mention-item__meta {
+    color: #6f7f9e;
+    font-size: 0.79rem;
+}
+
+.mention-item--student .mention-item__name {
+    color: #0a7a3d;
+}
+
+.mention-item--instructor .mention-item__name {
+    color: #0066cc;
+}
+
+.mention {
+    display: inline-block;
+    padding: 0.08rem 0.34rem;
+    border-radius: 999px;
+    background: #eef3ff;
+    color: #35508a;
+    font-weight: 700;
+}
+
+.mention--student {
+    background: #e9fff2;
+    color: #0a7a3d;
+}
+
+.mention--instructor {
+    background: #e8f3ff;
+    color: #005bb5;
+}
+
+/* Video & Media */
+.dash-lesson__video-container {
+    position: relative;
+    width: 100%;
+    margin-bottom: 1.5rem;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #000;
+}
+
+.dash-lesson__video,
+.dash-lesson__video-iframe {
+    width: 100%;
+    min-height: 420px;
+    border: 0;
+    display: block;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+}
+
+.dash-lesson__no-video {
+    padding: 3rem;
+    text-align: center;
+    color: #8899aa;
+    background: #f8f9fb;
+    border-radius: 12px;
+}
+
+/* PDF Container */
+.dash-lesson__pdf-container {
+    width: 100%;
+    margin-bottom: 1.5rem;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(28, 42, 74, 0.12);
+}
+
+/* Description */
+.dash-lesson__description {
+    background: #f8f9fb;
+    padding: 1.2rem;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(28, 42, 74, 0.08);
+}
+
+.dash-lesson__description h3 {
+    margin: 0 0 0.8rem;
+    color: #1a2f69;
+    font-size: 1.1rem;
+}
+
+.dash-lesson__text {
+    color: #3d5a80;
+    line-height: 1.7;
+}
+
+/* Navigation */
+.dash-lesson__nav {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 2px solid rgba(28, 42, 74, 0.1);
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.button--disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}

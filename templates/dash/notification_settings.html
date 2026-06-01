@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}codenest | Notification Settings{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/dashboard-notification-settings.css' %}">
+{% endblock %}
+
+{% block main %}
+{% include 'elements/course/heading.html' with page_title='Notification Settings' %}
+<section class="dashboard-page">
+    <div class="dashboard-page__inner" style="max-width: 900px; margin: 0 auto;">
+        <article class="dashboard-surface">
+            <h2 class="notif-settings__title">Notification Routing Rules</h2>
+            <p class="notif-settings__subtitle">Choose which user groups get notifications for each action.</p>
+        </article>
+
+        <form method="post" class="auth-form dashboard-surface">
+            {% csrf_token %}
+            {% for field in form %}
+                <section class="notif-settings__row">
+                    <h3>{{ field.label }}</h3>
+                    <div class="notif-settings__choices">
+                        {{ field }}
+                    </div>
+                </section>
+            {% endfor %}
+
+            <div class="notif-settings__actions">
+                <button type="submit" class="button button--solid">Save Settings</button>
+                <a href="{% url 'student_dashboard' %}" class="button button--outline">Back</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

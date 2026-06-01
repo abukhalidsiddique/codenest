@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}codenest | Manage Permissions{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/dashboard-manage-permissions.css' %}">
+{% endblock %}
+
+{% block main %}
+{% include 'elements/course/heading.html' with page_title="Manage Permissions" %}
+<section class="dashboard-page">
+    <div class="dashboard-page__inner" style="max-width: 800px; margin: 0 auto;">
+        <h2>Update User Roles</h2>
+        {% if messages %}
+            {% for message in messages %}
+                {% if message.tags == 'success' %}
+                    <div class="auth-form__success" role="status">{{ message }}</div>
+                {% else %}
+                    <div class="auth-form__errors" role="alert">{{ message }}</div>
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+        <form method="post" class="auth-form" style="margin-bottom: 2rem;">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="auth-form__errors" role="alert" aria-live="polite">
+                    {% for error in form.non_field_errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <label class="auth-form__label">Select User:</label>
+            <select name="user_id" class="form-control" style="margin-bottom: 0.5rem;">
+                <option value="">-- Choose a user --</option>
+                {% for u in users %}
+                    <option value="{{ u.id }}" {% if selected_user_id == u.id|stringformat:"s" %}selected{% endif %}>
+                        {{ u.email }} ({{ u.name }}) - Current: {{ u.role }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            {% if selected_user %}
+            <div style="margin: 1rem 0; padding: 1rem; background: rgba(46, 198, 119, 0.1); border-left: 4px solid #2ec677; border-radius: 6px;">
+                <p style="margin: 0; color: #0a7a3d; font-weight: 600;">
+                    Selected: <strong>{{ selected_user.name }}</strong> ({{ selected_user.email }})
+                </p>
+            </div>
+            {% endif %}
+
+            <label class="auth-form__label">New Role:</label>
+            {{ form.role }}
+            {% if form.role.errors %}
+                <p class="auth-form__field-error" role="alert">{{ form.role.errors|join:', ' }}</p>
+            {% endif %}
+
+            <button type="submit" class="button button--solid" style="margin-top: 1rem;">Update Role</button>
+        </form>
+        <a href="{% url 'student_dashboard' %}" class="button button--outline">Back to Dashboard</a>
+    </div>
+</section>
+{% endblock %}

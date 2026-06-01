@@ -1,0 +1,42 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.student_dashboard, name='student_dashboard'),
+    path('course/<uuid:course_id>/', views.course_modules, name='course_modules'),
+    path('course/<uuid:course_id>/module/<uuid:module_id>/lesson/<uuid:lesson_id>/', views.lesson_view, name='lesson_view'),
+    path('course/<uuid:course_id>/module/<uuid:module_id>/lesson/<uuid:lesson_id>/mark-complete/', views.mark_lesson_complete, name='mark_lesson_complete'),
+    path('course/<uuid:course_id>/complete/', views.course_completion, name='course_completion'),
+    path('course/<uuid:course_id>/certificate/', views.view_certificate, name='view_certificate'),
+    path('course/<uuid:course_id>/certificate/download/', views.download_certificate, name='download_certificate'),
+    path('quiz/<int:attempt_id>/results/', views.quiz_results, name='quiz_results'),
+    path('course/<uuid:course_id>/quiz-history/', views.quiz_history, name='quiz_history'),
+    
+    # Admin & Instructor Actions
+    path('admin/permissions/', views.manage_permissions, name='manage_permissions'),
+    path('admin/approvals/', views.approval_requests, name='approval_requests'),
+    path('admin/approvals/<int:request_id>/review/', views.review_approval_request, name='review_approval_request'),
+    path('admin/notification-settings/', views.notification_settings, name='notification_settings'),
+    path('admin/grant-access/', views.grant_course_access, name='grant_access'),
+    path('admin/users/', views.view_all_users, name='view_all_users'),
+    path('admin/users/add/', views.add_user, name='add_user'),
+    path('admin/users/search/', views.search_users, name='search_users'),
+    path('admin/users/sorted/', views.get_sorted_users, name='get_sorted_users'),
+    path('admin/users/<uuid:user_id>/edit/', views.edit_user, name='edit_user'),
+    path('admin/users/<uuid:user_id>/delete/', views.delete_user, name='delete_user'),
+    path('course/add/', views.add_course, name='add_course'),
+    path('course/<uuid:course_id>/edit/', views.edit_course, name='edit_course'),
+    path('course/<uuid:course_id>/add-module/', views.add_module, name='add_module'),
+    path('course/<uuid:course_id>/module/<uuid:module_id>/edit/', views.edit_module, name='edit_module'),
+    path('course/<uuid:course_id>/module/<uuid:module_id>/add-lesson/', views.add_lesson, name='add_lesson'),
+    path('course/<uuid:course_id>/module/<uuid:module_id>/lesson/<uuid:lesson_id>/edit/', views.edit_lesson, name='edit_lesson'),
+    path('course/<uuid:course_id>/module/<uuid:module_id>/lesson/<uuid:lesson_id>/quiz/', views.edit_lesson_quiz, name='edit_lesson_quiz'),
+    path('course/<uuid:course_id>/module/<uuid:module_id>/lesson/<uuid:lesson_id>/quiz/add-question/', views.add_quiz_question, name='add_quiz_question'),
+    path('course/<uuid:course_id>/module/<uuid:module_id>/lesson/<uuid:lesson_id>/quiz/question/<int:question_id>/update/', views.update_quiz_question, name='update_quiz_question'),
+    path('course/<uuid:course_id>/module/<uuid:module_id>/lesson/<uuid:lesson_id>/quiz/question/<int:question_id>/delete/', views.delete_quiz_question, name='delete_quiz_question'),
+    path('course/<uuid:course_id>/module/<uuid:module_id>/lesson/<uuid:lesson_id>/quiz/delete/', views.delete_lesson_quiz, name='delete_lesson_quiz'),
+    path('course/<uuid:course_id>/module/<uuid:module_id>/add-quiz-lesson/', views.add_quiz_lesson, name='add_quiz_lesson'),
+    path('course/<uuid:course_id>/module/<uuid:module_id>/delete/', views.delete_module, name='delete_module'),
+    path('course/<uuid:course_id>/module/<uuid:module_id>/lesson/<uuid:lesson_id>/delete/', views.delete_lesson, name='delete_lesson'),
+    path('course/<uuid:course_id>/students/', views.view_students, name='view_students'),
+]

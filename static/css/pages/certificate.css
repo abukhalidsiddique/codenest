@@ -1,0 +1,237 @@
+@import url('../elements/course/heading.css');
+
+.certificate-page {
+    padding: 4rem 0 6rem;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    min-height: 100vh;
+}
+
+.certificate-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.certificate {
+    background: #fff;
+    border-radius: 16px;
+    padding: 3rem;
+    box-shadow: 0 8px 32px rgba(14, 32, 78, 0.12);
+    position: relative;
+    border: 3px solid #2ec677;
+}
+
+/* Logo */
+.certificate__logo {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.certificate__logo h1 {
+    color: #2ec677;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    margin: 0;
+}
+
+/* Border decoration frame */
+.certificate__border {
+    border: 2px solid #2ec677;
+    border-radius: 12px;
+    padding: 2.5rem 2rem;
+    position: relative;
+}
+
+/* Title Section */
+.certificate__title {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.certificate__title h2 {
+    color: #2ec677;
+    font-size: 2rem;
+    font-weight: 800;
+    margin: 0 0 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.certificate__subtitle {
+    color: #5c6b8c;
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+/* Student Name */
+.certificate__student {
+    text-align: center;
+    margin: 2.5rem 0;
+}
+
+.certificate__student h3 {
+    color: #1a2f69;
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin: 0;
+    padding: 1rem;
+    border-top: 2px solid rgba(40, 199, 111, 0.2);
+    border-bottom: 2px solid rgba(40, 199, 111, 0.2);
+}
+
+/* Course Info */
+.certificate__course-info {
+    text-align: center;
+    margin: 2rem 0;
+}
+
+.certificate__course-info p {
+    color: #5c6b8c;
+    margin: 0 0 0.5rem;
+}
+
+.certificate__course-info h4 {
+    color: #1a2f69;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+    font-style: italic;
+}
+
+/* Stats Grid */
+.certificate__stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin: 2.5rem 0;
+    padding: 1.5rem 0;
+    border-top: 1px solid rgba(28, 42, 74, 0.1);
+    border-bottom: 1px solid rgba(28, 42, 74, 0.1);
+}
+
+.certificate__stat {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.certificate__stat-label {
+    font-size: 0.85rem;
+    color: #8899aa;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+}
+
+.certificate__stat-value {
+    color: #1a2f69;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+/* Signatures */
+.certificate__signatures {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin: 2.5rem 0 1.5rem;
+    padding-top: 1.5rem;
+}
+
+.certificate__signature-block {
+    text-align: center;
+}
+
+.certificate__signature-line {
+    width: 200px;
+    height: 2px;
+    background: #1a2f69;
+    margin: 0 auto 0.8rem;
+}
+
+.certificate__signature-label {
+    font-size: 0.85rem;
+    color: #8899aa;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0 0 0.3rem;
+}
+
+.certificate__signature-name {
+    color: #1a2f69;
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.certificate__signature-role {
+    color: #5c6b8c;
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+/* Issue Date */
+.certificate__issue-date {
+    text-align: center;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(28, 42, 74, 0.1);
+}
+
+.certificate__issue-date p {
+    color: #8899aa;
+    font-size: 0.9rem;
+    font-style: italic;
+    margin: 0;
+}
+
+/* Actions */
+.certificate__actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2.5rem;
+}
+
+.certificate__actions .button {
+    min-width: 180px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .certificate {
+        padding: 1.5rem;
+    }
+    
+    .certificate__logo h1 {
+        font-size: 1.5rem;
+    }
+    
+    .certificate__title h2 {
+        font-size: 1.5rem;
+    }
+    
+    .certificate__student h3 {
+        font-size: 1.6rem;
+    }
+    
+    .certificate__stats {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .certificate__signatures {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .certificate__actions {
+        flex-direction: column;
+    }
+    
+    .certificate__actions .button {
+        width: 100%;
+    }
+}

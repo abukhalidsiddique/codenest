@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load lesson_extras %}
+
+{% block title %}codenest | Course Modules{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/dash-course.css' %}">
+{% endblock %}
+
+{% block main %}
+{% include 'elements/course/heading.html' with page_title='Course Modules' %}
+
+<section class="dash-course">
+    <div class="dash-course__inner">
+        <header class="dash-course__head">
+            <h2>{{ course.title }}</h2>
+            <p>{{ course.description }}</p>
+            <div class="dash-course__actions">
+                <a href="{% url 'student_dashboard' %}" class="button button--outline button--small">Back</a>
+                {% if user.role == 'student' or user.role == 'viewer' %}
+                    <a href="{% url 'quiz_history' course.id %}" class="button button--outline button--small">Marks & Quizzes</a>
+                {% endif %}
+                {% if can_manage_course %}
+                    <a href="{% url 'edit_course' course.id %}" class="button button--solid button--small">Edit Mode</a>
+                {% endif %}
+            </div>
+        </header>
+
+        {% for module in modules %}
+        <details class="dash-module" {% if forloop.first %}open{% endif %}>
+            <summary>{{ module.title }}</summary>
+            <ul>
+                {% for lesson in module.lessons.all %}
+                <li class="{% if lesson|is_completed:user.id %}is-completed{% endif %}">
+                    <a href="{% url 'lesson_view' course.id module.id lesson.id %}" 
+                       {% if not lesson|is_completed:user.id and user.role == 'student' or user.role == 'viewer' and not forloop.first %}
+                       title="Complete previous lessons to unlock"
+                       {% endif %}>
+                        {% if lesson|is_completed:user.id %}
+                            ✓ 
+                        {% else %}
+                            {% if forloop.first or user.role == 'admin' or user.role == 'instructor' %}
+                                🔓 
+                            {% else %}
+                                🔒
+                            {% endif %}
+                        {% endif %}
+                        {{ lesson.title }} ({{ lesson.get_content_type_display }})
+                    </a>
+                </li>
+                {% empty %}
+                <li>No lessons yet.</li>
+                {% endfor %}
+            </ul>
+        </details>
+        {% empty %}
+        <p>No modules found for this course.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

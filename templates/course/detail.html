@@ -1,0 +1,195 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/course-detail.css' %}">
+{% endblock %}
+
+{% block title %}codenest | Course Details{% endblock %}
+
+{% block main %}
+{% include 'elements/course/heading.html' with page_title='Course Details' %}
+
+<main class="course-detail">
+    <div class="course-detail__wrapper">
+        <article class="course-detail__content">
+            <figure class="course-detail__media">
+                {% if course.image %}
+                <img src="{{ course.image.url }}" alt="{{ course.title }}" class="course-detail__image">
+                {% elif course.category and course.category.image %}
+                <img src="{{ course.category.image.url }}" alt="{{ course.title }}" class="course-detail__image">
+                {% else %}
+                <img src="{% static 'images/media/c1.png' %}" alt="{{ course.title }}" class="course-detail__image">
+                {% endif %}
+                <figcaption class="sr-only">Course cover image</figcaption>
+            </figure>
+
+            <div class="course-detail__header">
+                <h1 class="course-detail__title">{{ course.title }}</h1>
+                <div class="course-detail__meta">
+                    <span class="course-detail__meta-item">
+                        <span aria-hidden="true">📅</span> {{ course.created_at|date:'d M Y' }}
+                    </span>
+                    <span class="course-detail__meta-item">
+                        <span aria-hidden="true">⏱️</span>
+                        {% if course.duration %}{{ course.duration }} months{% else %}Self paced{% endif %}
+                    </span>
+                    <span class="course-detail__meta-item">
+                        <span aria-hidden="true">💺</span> {{ course.lessons }} Lessons
+                    </span>
+                </div>
+            </div>
+
+            <div class="course-detail__description">
+                <p>{{ course.description }}</p>
+            </div>
+
+            <nav class="course-detail__tabs" role="tablist" aria-label="Course content sections">
+                <button class="course-detail__tab active" role="tab" aria-selected="true" aria-controls="overview-panel" data-tab="overview">
+                    OVERVIEW
+                </button>
+                <button class="course-detail__tab" role="tab" aria-selected="false" aria-controls="curriculum-panel" data-tab="curriculum">
+                    CURRICULUM
+                </button>
+                <button class="course-detail__tab" role="tab" aria-selected="false" aria-controls="instructor-panel" data-tab="instructor">
+                    INSTRUCTOR
+                </button>
+            </nav>
+
+            <div class="course-detail__tab-content">
+                <section id="overview-panel" role="tabpanel" class="course-detail__panel active">
+                    <p>{{ course.description }}</p>
+                </section>
+
+                <section id="curriculum-panel" role="tabpanel" class="course-detail__panel">
+                    <h3>Course Curriculum</h3>
+                    {% if modules %}
+                        {% for module in modules %}
+                        <p><strong>{{ module.title }}</strong> · {{ module.lessons.count }} lessons</p>
+                        {% endfor %}
+                    {% else %}
+                        <p>Curriculum content coming soon...</p>
+                    {% endif %}
+                </section>
+
+                <section id="instructor-panel" role="tabpanel" class="course-detail__panel">
+                    <h3>About Instructor</h3>
+                    <p>Instructor Name: {{ course.instructor.name }}</p>
+                    <p>Email: {{ course.instructor.email }}</p>
+                </section>
+            </div>
+
+            {% if video_lesson %}
+            <figure class="course-detail__video-wrapper">
+                {% if video_lesson.video_file %}
+                    <video controls width="100%" style="border-radius: 16px; max-height: 520px;">
+                        <source src="{{ video_lesson.video_file.url }}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                {% elif video_lesson.content_url %}
+                    <iframe
+                        width="100%"
+                        height="520"
+                        src="{{ video_lesson.content_url }}"
+                        title="{{ video_lesson.title }}"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                {% endif %}
+            </figure>
+            {% endif %}
+
+        </article>
+
+        <aside class="course-detail__sidebar">
+            <div class="course-detail__features">
+                <h2 class="course-detail__features-title">Course features</h2>
+                <ul class="course-detail__features-list">
+                    <li class="course-detail__feature">
+                        <span class="course-detail__feature-icon" aria-hidden="true">📅</span>
+                        <span class="course-detail__feature-label">Course duration</span>
+                        <strong class="course-detail__feature-value">{% if course.duration %}{{ course.duration }} months{% else %}Flexible{% endif %}</strong>
+                    </li>
+                    <li class="course-detail__feature">
+                        <span class="course-detail__feature-icon" aria-hidden="true">👥</span>
+                        <span class="course-detail__feature-label">Total Lectures</span>
+                        <strong class="course-detail__feature-value">{{ course.lessons }}</strong>
+                    </li>
+                    <li class="course-detail__feature">
+                        <span class="course-detail__feature-icon" aria-hidden="true">👨‍🎓</span>
+                        <span class="course-detail__feature-label">Total Students</span>
+                        <strong class="course-detail__feature-value">{{ course.enrollments.count }}</strong>
+                    </li>
+                    <li class="course-detail__feature">
+                        <span class="course-detail__feature-icon" aria-hidden="true">✓</span>
+                        <span class="course-detail__feature-label">Certification</span>
+                        <strong class="course-detail__feature-value">YES</strong>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="course-detail__price-box">
+                <h3 class="course-detail__price-label">Price</h3>
+                <p class="course-detail__price">TK {{ course.price }}</p>
+                {% if user.is_authenticated %}
+                    {% if user.role == 'admin' or user.role == 'instructor' %}
+                        {# Admin and instructor cannot enroll #}
+                    {% elif enrolled %}
+                        <p style="color: #28a745; font-weight: 600; text-align: center;">✓ Already Enrolled</p>
+                    {% else %}
+                        <button
+                            type="button"
+                            class="button button--solid button--full"
+                            data-add-cart
+                            data-item-type="course"
+                            data-item-id="{{ course.id }}">
+                            Add Course
+                        </button>
+                        
+                    {% endif %}
+                {% else %}
+                    <button
+                        type="button"
+                        class="button button--solid button--full"
+                        data-add-cart
+                        data-item-type="course"
+                        data-item-id="{{ course.id }}">
+                        Add Course
+                    </button>
+                    
+                {% endif %}
+            </div>
+
+            <section class="course-detail__related" aria-labelledby="related-course-title">
+                <h2 id="related-course-title" class="course-detail__related-title">Related Course</h2>
+                <div class="course-detail__related-grid">
+                    {% for related in related_courses %}
+                    <a href="{% url 'course_detail' related.id %}" class="course-detail__related-card">
+                        {% if related.category and related.category.image %}
+                        <img src="{{ related.category.image.url }}" alt="{{ related.title }}" class="course-detail__related-image">
+                        {% else %}
+                        <img src="{% static 'images/media/c1.png' %}" alt="{{ related.title }}" class="course-detail__related-image">
+                        {% endif %}
+                        <div class="course-detail__related-body">
+                            <h3 class="course-detail__related-name">{{ related.title }}</h3>
+                            <p class="course-detail__related-price">TK {{ related.price }}</p>
+                        </div>
+                    </a>
+                    {% empty %}
+                    <article class="course-detail__related-card">
+                        <img src="{% static 'images/media/c1.png' %}" alt="No related courses" class="course-detail__related-image">
+                        <div class="course-detail__related-body">
+                            <h3 class="course-detail__related-name">No related course yet</h3>
+                        </div>
+                    </article>
+                    {% endfor %}
+                </div>
+            </section>
+        </aside>
+    </div>
+</main>
+{% endblock %}
+
+{% block js %}
+<script src="{% static 'js/course-detail.js' %}" defer></script>
+{% endblock %}

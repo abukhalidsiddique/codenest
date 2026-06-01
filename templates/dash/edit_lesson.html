@@ -1,0 +1,357 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}codenest | Edit Lesson{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/dashboard-edit-lesson.css' %}">
+<style>
+    .content-field-wrapper {
+        display: none;
+        transition: all 0.3s ease;
+    }
+    .content-field-wrapper.active {
+        display: block;
+    }
+    .form-help-text {
+        font-size: 0.85rem;
+        color: #666;
+        margin-top: 5px;
+        font-style: italic;
+    }
+    .text-editor-toolbar {
+        background: #f5f5f5;
+        border: 1px solid #ddd;
+        padding: 10px;
+        border-radius: 4px 4px 0 0;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+    .text-editor-toolbar button {
+        padding: 5px 10px;
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 3px;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 13px;
+        transition: all 0.2s;
+    }
+    .text-editor-toolbar button:hover {
+        background: #667eea;
+        color: white;
+        border-color: #667eea;
+    }
+    .custom-editor {
+        min-height: 260px;
+        border: 1px solid #ccc;
+        border-radius: 0 0 6px 6px;
+        padding: 16px;
+        background: #fff;
+        line-height: 1.7;
+        font-size: 15px;
+        color: #333;
+        outline: none;
+        white-space: pre-wrap;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+    .custom-editor:empty::before {
+        content: attr(data-placeholder);
+        color: #999;
+    }
+    .code-view {
+        white-space: pre-wrap;
+        word-wrap: break-word;
+    }
+    #content-text-field {
+        display: none;
+    }
+</style>
+{% endblock %}
+
+{% block main %}
+{% include 'elements/course/heading.html' with page_title='Edit Lesson' %}
+<section class="dashboard-page">
+    <div class="dashboard-page__inner dashboard-edit-page">
+        <header class="edit-page-head">
+            <div>
+                <h2>{% if is_create %}Add Lesson{% else %}Edit Lesson{% endif %}: {{ lesson.title|default:'New Lesson' }}</h2>
+                <p>Update lesson details, order, and content type from one place.</p>
+            </div>
+            <div class="edit-page-head__actions">
+                <a href="{% url 'edit_course' course.id %}" class="button button--outline button--small">Back to Course</a>
+            </div>
+        </header>
+
+        <form method="post" enctype="multipart/form-data" class="auth-form dashboard-surface">
+            {% csrf_token %}
+            
+            <!-- Title Field -->
+            <div class="form-field-row">
+                <label class="auth-form__label">{{ form.title.label }}</label>
+                {{ form.title }}
+                {% if form.title.errors %}
+                    <p class="auth-form__field-error" role="alert">{{ form.title.errors|join:', ' }}</p>
+                {% endif %}
+            </div>
+
+            <!-- Content Type Selection -->
+            <div class="form-field-row">
+                <label class="auth-form__label">{{ form.content_type.label }}</label>
+                {{ form.content_type }}
+                <p class="form-help-text">Select the type of content for this lesson</p>
+                {% if form.content_type.errors %}
+                    <p class="auth-form__field-error" role="alert">{{ form.content_type.errors|join:', ' }}</p>
+                {% endif %}
+            </div>
+
+            <!-- Video Upload Field -->
+            <div class="form-field-row content-field-wrapper {% if form.instance.content_type == 'video' %}active{% endif %}" id="video-file-wrapper">
+                <label class="auth-form__label">{{ form.video_file.label }}</label>
+                {{ form.video_file }}
+                <p class="form-help-text">Upload MP4, WebM, or other video formats</p>
+                {% if form.video_file.errors %}
+                    <p class="auth-form__field-error" role="alert">{{ form.video_file.errors|join:', ' }}</p>
+                {% endif %}
+            </div>
+
+            <!-- YouTube Embed Code / PDF URL Field -->
+            <div class="form-field-row content-field-wrapper {% if form.instance.content_type == 'youtube' or form.instance.content_type == 'pdf' %}active{% endif %}" id="content-url-wrapper">
+                <label class="auth-form__label">{{ form.content_url.label }}</label>
+                {{ form.content_url }}
+                <p class="form-help-text">Paste YouTube iframe embed code or a direct PDF URL.</p>
+                {% if form.content_url.errors %}
+                    <p class="auth-form__field-error" role="alert">{{ form.content_url.errors|join:', ' }}</p>
+                {% endif %}
+            </div>
+
+            <!-- Text Content Field -->
+            <div class="form-field-row content-field-wrapper {% if form.instance.content_type == 'text' %}active{% endif %}" id="content-text-wrapper">
+                <label class="auth-form__label">Text Content</label>
+                <div class="text-editor-toolbar">
+                    <button type="button" title="Bold" onclick="formatText('bold')"><strong>B</strong></button>
+                    <button type="button" title="Italic" onclick="formatText('italic')"><em>I</em></button>
+                    <button type="button" title="Underline" onclick="formatText('underline')"><u>U</u></button>
+                    <button type="button" title="Bullet List" onclick="formatText('insertUnorderedList')">• List</button>
+                    <button type="button" title="Code Block" onclick="insertCodeBlock()">{} Code</button>
+                    <button type="button" title="Add Link" onclick="insertLink()">🔗 Link</button>
+                    <button type="button" title="Code View" id="code-view-toggle" onclick="toggleCodeView()">Code View</button>
+                </div>
+                <div id="content-editor" class="custom-editor" contenteditable="true" spellcheck="true" data-placeholder="Start typing lesson content here...">{{ form.instance.content_text|safe }}</div>
+                <textarea id="content-text-field" name="content_text" style="display:none;">{{ form.instance.content_text|safe }}</textarea>
+                <textarea id="content-code-field" class="code-view" style="display:none; width:100%; min-height:260px; margin-top:10px; font-family: Consolas, monospace; background:#121212; color:#f0f0f0; border:1px solid #ccc; border-radius:6px; padding:12px; box-sizing:border-box;"></textarea>
+                <p class="form-help-text">Paste HTML or text. Links are detected automatically, and you can switch to code view to edit HTML directly.</p>
+                {% if form.content_text.errors %}
+                    <p class="auth-form__field-error" role="alert">{{ form.content_text.errors|join:', ' }}</p>
+                {% endif %}
+            </div>
+
+            <!-- Description Field -->
+            <div class="form-field-row">
+                <label class="auth-form__label">{{ form.description.label }}</label>
+                {{ form.description }}
+                <p class="form-help-text">Add a description for this lesson (shown below the main content)</p>
+                {% if form.description.errors %}
+                    <p class="auth-form__field-error" role="alert">{{ form.description.errors|join:', ' }}</p>
+                {% endif %}
+            </div>
+
+            <!-- Duration Field -->
+            <div class="form-field-row">
+                <label class="auth-form__label">{{ form.duration.label }}</label>
+                {{ form.duration }}
+                <p class="form-help-text">Duration in minutes</p>
+                {% if form.duration.errors %}
+                    <p class="auth-form__field-error" role="alert">{{ form.duration.errors|join:', ' }}</p>
+                {% endif %}
+            </div>
+
+            <!-- Order Index Field -->
+            <div class="form-field-row">
+                <label class="auth-form__label">{{ form.order_index.label }}</label>
+                {{ form.order_index }}
+                <p class="form-help-text">Order of this lesson in the module</p>
+                {% if form.order_index.errors %}
+                    <p class="auth-form__field-error" role="alert">{{ form.order_index.errors|join:', ' }}</p>
+                {% endif %}
+            </div>
+
+            <div class="edit-page-actions">
+                <button type="submit" class="button button--solid">{% if is_create %}Create Lesson{% else %}Save Lesson{% endif %}</button>
+                <a href="{% url 'edit_course' course.id %}" class="button button--outline">Cancel</a>
+                {% if not is_create %}
+                <a href="{% url 'edit_lesson_quiz' course.id module.id lesson.id %}" class="button button--solid button--small">{% if lesson.quizzes.first %}Edit Quiz{% else %}Add Quiz{% endif %}</a>
+                <form method="post" action="{% url 'delete_lesson' course.id module.id lesson.id %}" style="display:inline; margin-left: 0.75rem;" onsubmit="return confirm('Delete this lesson?');">
+                    {% csrf_token %}
+                    <button type="submit" class="button button--danger button--small">Delete Lesson</button>
+                </form>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+</section>
+
+<script>
+    // Handle dynamic field visibility based on content type
+    const contentTypeSelect = document.getElementById('content-type-select');
+    const wrappers = {
+        'video': document.getElementById('video-file-wrapper'),
+        'content_url': document.getElementById('content-url-wrapper'),
+        'text': document.getElementById('content-text-wrapper')
+    };
+
+    function updateFieldVisibility() {
+        const contentType = contentTypeSelect.value;
+        
+        // Hide all wrappers
+        Object.values(wrappers).forEach(wrapper => {
+            if (wrapper) wrapper.classList.remove('active');
+        });
+        
+        // Show relevant wrapper
+        if (contentType === 'video' && wrappers.video) {
+            wrappers.video.classList.add('active');
+        } else if ((contentType === 'youtube' || contentType === 'pdf') && wrappers.content_url) {
+            wrappers.content_url.classList.add('active');
+        } else if (contentType === 'text' && wrappers.text) {
+            wrappers.text.classList.add('active');
+        }
+    }
+
+    if (contentTypeSelect) {
+        contentTypeSelect.addEventListener('change', updateFieldVisibility);
+        // Run on page load
+        updateFieldVisibility();
+    }
+
+    // Text editor functions
+    const contentEditor = document.getElementById('content-editor');
+    const contentTextarea = document.getElementById('content-text-field');
+    const contentCodeField = document.getElementById('content-code-field');
+    const codeToggle = document.getElementById('code-view-toggle');
+    let isCodeView = false;
+
+    function formatText(command) {
+        if (isCodeView) return;
+        document.execCommand(command, false, null);
+        contentEditor.focus();
+    }
+
+    function insertCodeBlock() {
+        if (isCodeView) return;
+        document.execCommand('formatBlock', false, 'pre');
+        contentEditor.focus();
+    }
+
+    function insertLink() {
+        if (isCodeView) return;
+        const url = prompt('Enter URL:', 'https://');
+        if (url) {
+            document.execCommand('createLink', false, url);
+            contentEditor.focus();
+        }
+    }
+
+    function insertTab() {
+        if (isCodeView) return;
+        const selection = window.getSelection();
+        if (!selection.rangeCount) return;
+        const range = selection.getRangeAt(0);
+        const tabNode = document.createTextNode('\t');
+        range.insertNode(tabNode);
+        range.setStartAfter(tabNode);
+        range.collapse(true);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        contentEditor.focus();
+    }
+
+    function toggleCodeView() {
+        if (!contentEditor || !contentCodeField) return;
+        if (isCodeView) {
+            contentEditor.innerHTML = contentCodeField.value;
+            contentEditor.style.display = 'block';
+            contentCodeField.style.display = 'none';
+            codeToggle.textContent = 'Code View';
+            isCodeView = false;
+        } else {
+            contentCodeField.value = contentEditor.innerHTML;
+            contentCodeField.style.display = 'block';
+            contentEditor.style.display = 'none';
+            codeToggle.textContent = 'Editor View';
+            isCodeView = true;
+        }
+    }
+
+    function updateHiddenTextarea() {
+        if (isCodeView) {
+            contentTextarea.value = contentCodeField.value;
+        } else {
+            contentTextarea.value = contentEditor.innerHTML;
+        }
+    }
+
+    function insertHtmlAtCursor(html) {
+        const sel = window.getSelection();
+        if (!sel.rangeCount) return;
+        const range = sel.getRangeAt(0);
+        range.deleteContents();
+        const frag = document.createDocumentFragment();
+        const temp = document.createElement('div');
+        temp.innerHTML = html;
+        let node;
+        while ((node = temp.firstChild)) {
+            frag.appendChild(node);
+        }
+        range.insertNode(frag);
+        range.collapse(false);
+        sel.removeAllRanges();
+        sel.addRange(range);
+    }
+
+    function autoLinkPlainText(text) {
+        const urlRegex = /(https?:\/\/[^\s<]+)/g;
+        return text.replace(urlRegex, function(url) {
+            const safeUrl = url.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            return `<a href="${safeUrl}" target="_blank" rel="noopener noreferrer">${safeUrl}</a>`;
+        }).replace(/\n/g, '<br>');
+    }
+
+    function handlePaste(event) {
+        event.preventDefault();
+        const clipboardData = event.clipboardData || window.clipboardData;
+        const html = clipboardData.getData('text/html');
+        const text = clipboardData.getData('text/plain');
+        if (html) {
+            insertHtmlAtCursor(html);
+        } else if (text) {
+            insertHtmlAtCursor(autoLinkPlainText(text));
+        }
+    }
+
+    function bindEditorEvents() {
+        if (!contentEditor) return;
+        contentEditor.addEventListener('paste', handlePaste);
+        contentEditor.addEventListener('blur', updateHiddenTextarea);
+        contentEditor.addEventListener('input', updateHiddenTextarea);
+        contentEditor.addEventListener('keydown', function(e) {
+            if (e.key === 'Tab') {
+                e.preventDefault();
+                insertTab();
+            }
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        bindEditorEvents();
+        const lessonForm = document.querySelector('form');
+        if (lessonForm) {
+            lessonForm.addEventListener('submit', function() {
+                updateHiddenTextarea();
+            });
+        }
+    });
+</script>
+{% endblock %}

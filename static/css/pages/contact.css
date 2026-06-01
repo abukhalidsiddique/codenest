@@ -1,0 +1,72 @@
+@import url('./info-base.css');
+
+.contact-form {
+    display: grid;
+    gap: 0.8rem;
+}
+
+.field {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 10px;
+    border: 1px solid rgba(26, 47, 105, 0.14);
+    padding: 0 0.9rem;
+    font: inherit;
+    color: #1c2a4a;
+    background: #ffffff;
+}
+
+textarea.field {
+    min-height: 140px;
+    padding: 0.8rem 0.9rem;
+    resize: vertical;
+}
+
+.field:focus {
+    outline: 2px solid rgba(33, 191, 120, 0.28);
+    border-color: #21bf78;
+}
+
+.submit {
+    min-height: 50px;
+    border: 0;
+    border-radius: 999px;
+    background: #21bf78;
+    color: #ffffff;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.submit:hover {
+    background: #1ca867;
+}
+
+.contact-list {
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.8rem;
+}
+
+.contact-list li {
+    border-radius: 12px;
+    padding: 0.85rem 0.9rem;
+    background: #f3f8ff;
+}
+
+.contact-list strong {
+    display: block;
+    color: #19306c;
+}
+
+.contact-list span {
+    color: #5c6b8c;
+}
+
+.map-frame {
+    width: 100%;
+    height: 320px;
+    border: 0;
+    border-radius: 12px;
+}

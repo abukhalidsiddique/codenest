@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}codenest | About Us{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/about.css' %}">
+{% endblock %}
+
+{% block main %}
+{% include 'elements/course/heading.html' with page_title='About Us' %}
+
+{% include 'elements/home/about-features.html' %}
+{% include 'elements/home/achievement.html' %}
+{% include 'elements/home/instructors.html' %}
+<section class="info-page about-page">
+    <div class="info-section about-sequence">
+        <article class="card about-story">
+            <p class="about-story__eyebrow">Our Story</p>
+            <h2>Building Learners Who Keep Growing</h2>
+            <p>
+                codenest is a practical learning platform focused on outcomes. We design each course with a clear roadmap,
+                short milestones, and feedback loops so students can move forward without confusion.
+            </p>
+            <p>
+                Our mission is to make quality learning simple, affordable, and career-ready for everyone. From beginner
+                fundamentals to advanced skills, we keep the content focused and easy to apply.
+            </p>
+
+            <div class="about-story__stats">
+                <div class="about-kpi">
+                    <strong>4500+</strong>
+                    <span>Online Courses</span>
+                </div>
+                <div class="about-kpi">
+                    <strong>7500+</strong>
+                    <span>Active Students</span>
+                </div>
+                <div class="about-kpi">
+                    <strong>300+</strong>
+                    <span>Expert Mentors</span>
+                </div>
+            </div>
+        </article>
+
+        <aside class="card about-principles">
+            <h3>Why Students Choose codenest</h3>
+            <ul class="about-principles__list">
+                <li>Structured learning path with progress tracking</li>
+                <li>Project-based lessons for real-world practice</li>
+                <li>Friendly mentors and responsive support</li>
+                <li>Modern topics across design, marketing, and tech</li>
+                <li>Certificates that showcase your completion</li>
+            </ul>
+        </aside>
+    </div>
+
+    <div class="info-section about-flow">
+        <article class="card about-flow__card">
+            <h3>Our Learning Philosophy</h3>
+            <p>
+                We simplify complex topics into focused milestones. Every lesson moves through explanation, guided
+                exercise, and practical output so students can build confidence with each module.
+            </p>
+        </article>
+
+        <article class="card about-flow__card">
+            <h3>How Learning Happens at codenest</h3>
+            <ol class="about-flow__steps">
+                <li><strong>Step 1:</strong> Learn concepts in short and clear sessions.</li>
+                <li><strong>Step 2:</strong> Practice with guided tasks and real mini projects.</li>
+                <li><strong>Step 3:</strong> Receive feedback and improve with mentor notes.</li>
+            </ol>
+        </article>
+    </div>
+
+    <div class="info-section card about-roadmap">
+        <p class="about-roadmap__eyebrow">Journey</p>
+        <h3>How codenest Evolved</h3>
+        <ol class="about-roadmap__list">
+            <li><strong>2022:</strong> codenest launched with core creative and digital skill programs.</li>
+            <li><strong>2023:</strong> We crossed 3,000 active students with project-led learning tracks.</li>
+            <li><strong>2024:</strong> Mentor community and assessment framework expanded globally.</li>
+            <li><strong>2025:</strong> Career roadmap modules and certificate pathways were introduced.</li>
+        </ol>
+    </div>
+
+    <div class="info-section about-cta card">
+        <h3>Ready to Start Learning With codenest?</h3>
+        <p>Explore structured courses, learn at your pace, and build skills that support real career growth.</p>
+        <div class="about-cta__actions">
+            <a class="button button--solid" href="{% url 'course_index' %}">Explore Courses</a>
+            <a class="button button--outline" href="{% url 'contact' %}">Talk to Support</a>
+        </div>
+    </div>
+</section>
+
+
+{% block js %}
+<script src="{% static 'js/pages/home.js' %}" defer></script>
+{% endblock %}
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}codenest | Approval Requests{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/dashboard.css' %}">
+{% endblock %}
+
+{% block main %}
+{% include 'elements/course/heading.html' with page_title='Approval Requests' %}
+<section class="dashboard-page">
+    <div class="dashboard-page__inner dashboard-list-page">
+        <div class="dashboard-surface">
+            <header class="dashboard-section__header">
+                <h3 class="dashboard-section__title">Pending approvals</h3>
+                <p class="dashboard-section__subtitle">Review instructor requests before republishing course content.</p>
+            </header>
+
+            {% if approvals %}
+                <div class="approval-requests-list">
+                    {% for approval in approvals %}
+                        <article class="approval-request-card">
+                            <div class="approval-request-card__main">
+                                <h4>{{ approval.title }}</h4>
+                                <p>{{ approval.message }}</p>
+                                <p><strong>Course:</strong> {{ approval.course.title }}</p>
+                                {% if approval.module %}<p><strong>Module:</strong> {{ approval.module.title }}</p>{% endif %}
+                                {% if approval.lesson %}<p><strong>Lesson:</strong> {{ approval.lesson.title }}</p>{% endif %}
+                            </div>
+                            <div class="approval-request-card__meta">
+                                <p><strong>Requested by:</strong> {{ approval.requested_by.name }}</p>
+                                <p><strong>Type:</strong> {{ approval.get_action_type_display }}</p>
+                                <p><strong>Status:</strong> {{ approval.get_status_display }}</p>
+                                <p><strong>Requested on:</strong> {{ approval.created_at|date:'d M Y, H:i' }}</p>
+                                <a href="{% url 'review_approval_request' approval.id %}" class="button button--small">Review</a>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <article class="dashboard-surface dashboard-surface--empty">
+                    <p>No approval requests are pending right now.</p>
+                </article>
+            {% endif %}
+        </div>
+        <a href="{% url 'student_dashboard' %}" class="button button--outline">Back to Dashboard</a>
+    </div>
+</section>
+{% endblock %}

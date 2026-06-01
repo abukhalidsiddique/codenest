@@ -1,0 +1,15 @@
+@import url('./dashboard-common.css');
+
+/* Page-specific styles for Manage Permissions - only overrides/spacing needed */
+
+.auth-form {
+    max-width: 720px;
+}
+
+.auth-form select.form-control {
+    height: 46px;
+}
+
+.button.button--solid {
+    min-width: 160px;
+}

@@ -1,0 +1,137 @@
+.cart-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    pointer-events: none;
+}
+
+.cart-drawer.is-open {
+    pointer-events: auto;
+}
+
+.cart-drawer__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(11, 22, 48, 0.44);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.cart-drawer__panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: min(420px, 100%);
+    height: 100%;
+    background: #ffffff;
+    box-shadow: -16px 0 38px rgba(9, 20, 44, 0.18);
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.22s ease;
+}
+
+.cart-drawer.is-open .cart-drawer__overlay {
+    opacity: 1;
+}
+
+.cart-drawer.is-open .cart-drawer__panel {
+    transform: translateX(0);
+}
+
+.cart-drawer__header,
+.cart-drawer__footer {
+    padding: 1rem 1rem;
+    border-bottom: 1px solid rgba(28, 42, 74, 0.12);
+}
+
+.cart-drawer__footer {
+    border-top: 1px solid rgba(28, 42, 74, 0.12);
+    border-bottom: 0;
+    margin-top: auto;
+}
+
+.cart-drawer__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.cart-drawer__header h2 {
+    margin: 0;
+    color: #19306c;
+}
+
+.cart-drawer__close {
+    border: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    background: rgba(28, 42, 74, 0.08);
+    font-size: 1.3rem;
+    cursor: pointer;
+}
+
+.cart-drawer__body {
+    padding: 1rem;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.cart-drawer__item {
+    border: 1px solid rgba(28, 42, 74, 0.12);
+    border-radius: 12px;
+    padding: 0.8rem;
+    display: grid;
+    gap: 0.35rem;
+}
+
+.cart-drawer__name {
+    margin: 0;
+    font-weight: 800;
+    color: #19306c;
+}
+
+.cart-drawer__meta {
+    margin: 0;
+    color: #5c6b8c;
+    font-size: 0.85rem;
+}
+
+.cart-drawer__line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cart-drawer__qty {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.cart-drawer__qty button,
+.cart-drawer__remove {
+    border: 1px solid rgba(28, 42, 74, 0.2);
+    border-radius: 8px;
+    background: #fff;
+    min-width: 28px;
+    height: 28px;
+    cursor: pointer;
+}
+
+.cart-drawer__remove {
+    padding: 0 0.7rem;
+}
+
+.cart-drawer__empty,
+.cart-drawer__total {
+    margin: 0;
+    color: #19306c;
+}
+
+.cart-drawer__checkout {
+    width: 100%;
+}
